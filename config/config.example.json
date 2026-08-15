@@ -1,0 +1,69 @@
+{
+  "rpc_timeout_sec": 20,
+  "scan_interval_sec": 60,
+  "lookback_minutes": 20,
+  "fee_window_minutes": 5,
+  "max_getlogs_blocks": 900,
+  "decision_range_width_pct": 2.0,
+  "min_tvl_usd": 100000,
+  "validation_pass_tolerance_pct": 2.0,
+  "validation_warn_tolerance_pct": 5.0,
+  "strong_score": 70,
+  "watch_score": 45,
+  "score_weights": {
+    "fee_velocity": 0.45,
+    "fee_acceleration": 0.2,
+    "range_stability": 0.25,
+    "activity": 0.1
+  },
+  "output_dir": "reports",
+  "tokens": {
+    "WETH": {
+      "address": "0x4200000000000000000000000000000000000006",
+      "decimals": 18
+    },
+    "USDC": {
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "decimals": 6
+    },
+    "cbBTC": {
+      "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+      "decimals": 8
+    }
+  },
+  "pairs": [
+    {
+      "token_a": "WETH",
+      "token_b": "USDC",
+      "fee_tiers": [
+        100,
+        500,
+        3000,
+        10000
+      ]
+    }
+  ],
+  "rpc_urls": [
+    "https://mainnet.base.org",
+    "https://base-rpc.publicnode.com"
+  ],
+  "base_block_time_sec": 2.0,
+  "green_score": 72,
+  "min_green_in_range_pct": 80,
+  "max_green_crossings": 3,
+  "graph_subgraph_id": "96eJ9Go8gFjySRGnndG7EYxThaiwVDV8BYPp1TMDcoYh",
+  "graph_tvl_pass_pct": 3.0,
+  "graph_tvl_warn_pct": 7.0,
+  "graph_volume_pass_pct": 5.0,
+  "graph_volume_warn_pct": 12.0,
+  "simulation_capital_usd": 1000.0,
+  "simulation_minutes": 20,
+  "simulation_target_range_pct": 2.0,
+  "simulation_max_tick_words": 20,
+  "uniswap_npm": "0x03a520b32C04BF3bEEf7BEb72E919cf822Ed34f1",
+  "uniswap_quoter_v2": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+  "uniswap_swaprouter02": "0x2626664c2603336E57B271c5C0b26F421741e481",
+  "uniswap_universal_router": "0x6fF5693b99212Da76ad316178A184AB56D299b43",
+  "cost_sample_lookback_blocks": 1800,
+  "cost_sample_max_receipts": 30
+}
