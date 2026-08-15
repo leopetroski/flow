@@ -15,6 +15,7 @@ dependencies, schedule, and project cost. Leonardo approves or rejects changes.
 | 2026-08-15 | Added engineering communication layer | Commit `ead0e45` | Root governance established |
 | 2026-08-15 | Added lightweight PM layer | Commit `d730d26` | PM baseline established |
 | 2026-08-15 | Expanded history, traceability, quality, risks, issues, and decisions | Leonardo PM request | Documentation/governance only; no application logic |
+| 2026-08-15 | Accepted M11 closure and authorized isolated M12 Net Opportunity work | Leonardo authorization | M11 PM accepted; M12 technical closure PASS with PM acceptance not recorded; M13+ remain locked |
 
 ## Deferred concepts — not approved
 

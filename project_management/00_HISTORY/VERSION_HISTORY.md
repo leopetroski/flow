@@ -11,6 +11,8 @@
 | V0.5.3 | TVL Proof | Known ~3.3% indexed TVL warning; on-chain balances authoritative |
 | V0.6 | Exact historical $1,000 fee capture | Validated initialized ticks, `feeGrowthInside`, self-impact |
 | V0.7 | Full-cycle cost and break-even | Validated live; Impermanent Loss excluded |
+| V0.8 / M11 | Fee-free concentrated-liquidity Impermanent Loss | Technical PASS and PM accepted; documented residual risks accepted/monitored |
+| V0.9 / M12 | Analytical Net Opportunity aggregation | COMPLETE — technical PASS; PM acceptance not recorded; no prediction or capital signal |
 | Python baseline | Structured application, tests, reports, Git | Migration accepted in commit `9f91c82` |
 | Governance baseline | Engineering communication and lightweight PM controls | Commits `ead0e45`, `d730d26` |
 

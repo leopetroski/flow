@@ -62,8 +62,10 @@ or be mistaken for stable fixtures.
 
 ## Milestone changes require approval
 
-**Decision:** M11 Impermanent Loss was explicitly authorized after M10 closure.
-M12 and later milestones remain locked pending separate approval.
+**Decision:** M11 Impermanent Loss was formally accepted after technical
+closure. M12 Net Opportunity was then explicitly authorized and is technically
+complete pending PM acceptance. M13 and later milestones remain locked pending
+separate approval.
 
 **Reason:** New financial logic requires a separate scope, review, validation,
 and commit history.
@@ -81,3 +83,37 @@ full-cycle costs are excluded from M11.
 **Reason:** IL is inventory divergence caused by the AMM position. Mixing fees
 or transaction costs into it would prevent independent validation and could
 misstate IL as positive performance.
+
+## M12 Net Opportunity sign convention
+
+**Decision:** Preserve M11 `IL = LP - HODL`, define
+`IL Loss = max(0, -IL)`, and calculate
+`Net Opportunity = Captured Fees - Full Cycle Cost - IL Loss`.
+
+**Reason:** A negative M11 IL is already a loss. Converting it once to a
+positive drag prevents double-negation and makes reconciliation explicit.
+
+## M12 component and scenario boundaries
+
+**Decision:** Fee Capture supplies gross position fees, M7 supplies the full
+cycle cost for each existing scenario, and M11 supplies fee-free inventory
+divergence. M12 validates compatible pool, block, range, price, duration, and
+capital context, then aggregates without recalculating those components.
+
+Balanced inventory uses the M7 LP-entry/exit cost and compares with holding the
+same initial WETH/USDC inventory. USDC round trip uses the M7 swap-plus-LP cost
+and an incremental frictionless spot-rebalance comparator; it is not absolute
+P&L versus holding all capital in USDC. Directional WETH P&L is excluded.
+
+**Reason:** These boundaries keep swap friction, gas, LP entry/exit, captured
+fees, and IL in their validated source components and avoid charging the same
+effect twice.
+
+## M12 result-state tolerance
+
+**Decision:** Classify results within `0.000001 USD` of zero as `NET_NEUTRAL`;
+otherwise use `NET_POSITIVE` or `NET_NEGATIVE`. `INVALID` is reserved for
+failed validation or arithmetic reconciliation.
+
+**Reason:** The tolerance handles insignificant floating-point residue. These
+are analytical arithmetic states, not traffic lights or recommendations.

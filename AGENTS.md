@@ -4,8 +4,9 @@
 
 Treasure Hunter is a read-only Base and Uniswap V3 analysis application. The
 validated V0.7 financial behavior remains the accepted baseline. M11
-Impermanent Loss is an authorized technical candidate pending PM acceptance;
-it must not change the V0.7 fee-capture or full-cycle formulas.
+Impermanent Loss is complete and PM accepted. M12 Net Opportunity is
+technically complete pending PM acceptance; it aggregates validated components
+without changing their formulas. M13 remains locked.
 
 The repository is project memory. Current engineering state lives in
 `PROJECT_STATE.md` and `VALIDATION.md`; formal history, requirements, risks,
@@ -37,8 +38,11 @@ issues, decisions, and acceptance live under `project_management/`.
 - Review staged diffs and scan for secrets before every commit.
 - Keep generated reports, virtual environments, caches, and credentials out of Git.
 - Do not begin a new milestone without explicit Money Bag approval.
-- Keep M11 Impermanent Loss isolated from fees and transaction/cycle costs.
-- M12 and later milestones remain locked until separately approved.
+- Keep M11 Impermanent Loss isolated from fees and transaction/cycle costs;
+  M12 may consume its output only through the approved sign convention.
+- M13 and later milestones remain locked until separately approved.
+- M12 result states are analytical arithmetic states, not traffic lights,
+  predictions, entry recommendations, or capital signals.
 - Do not present any signal as ready for capital action until the required
   economic engine, including approved Impermanent Loss work, is validated and accepted.
 

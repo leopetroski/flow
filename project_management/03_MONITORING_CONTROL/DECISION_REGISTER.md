@@ -17,3 +17,5 @@ this register provides stable control IDs.
 | DEC-010 | Exact LP fee capture precedes actionable signals | `feeGrowthInside` and position liquidity are required evidence | ACTIVE |
 | DEC-011 | Structured Python/Git replaced Colab for engineering | Modular code, tests, review, and history improve control | ACTIVE |
 | DEC-012 | Work proceeds one milestone at a time | Prevent scope creep and unauthorized financial logic | ACTIVE |
+| DEC-013 | Convert M11 negative IL once with `IL Loss = max(0, -IL)` before M12 subtraction | Preserve the accepted IL sign and prevent double-negation | ACTIVE |
+| DEC-014 | Keep balanced and USDC-round-trip M7 baselines distinct in M12 | Preserve scenario economics and avoid false absolute-P&L interpretation | ACTIVE |

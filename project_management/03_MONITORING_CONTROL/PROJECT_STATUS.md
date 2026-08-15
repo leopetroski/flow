@@ -2,22 +2,23 @@
 
 | Field | Current state |
 |---|---|
-| Version | V0.8 M11 technical candidate; V0.7 accepted baseline |
-| Active milestone | None — M11 technically complete; M12 locked |
+| Version | V0.9 M12 technical closure; V0.7 accepted baseline |
+| Active milestone | None — M12 technically complete; M13 locked |
 | M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
-| M11 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
-| Blocker | M12 requires separate Money Bag review and Leonardo approval |
-| Engineering | Base live tests, math tests, fee capture, cycle cost, migration, and Git baseline passed |
-| Financial limitation | IL remains isolated from net opportunity economics |
+| M11 status | COMPLETE AND PM ACCEPTED |
+| M12 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| Blocker | M13 requires M12 acceptance and separate Leonardo approval |
+| Engineering | Prior 17 tests and 12 M12 tests passed; analytical report reconciled |
+| Financial limitation | Observed net result is not a forecast, quality score, or entry signal |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
-| Overall | V0.7 baseline accepted; M11 technically complete; capital signal blocked |
+| Overall | M11 accepted; M12 technically complete; PM acceptance and capital signal blocked |
 
 ## Next action
 
-No engineering milestone is active. M11 is technically complete after review
-of the implementation, 17 passing tests, and historical $1,000 exact-block
-example. PM acceptance is not recorded; M12 remains locked.
+M12 technical closure records 12 new passing tests, the component-boundary
+review, and the same-window historical analytical example. Leonardo alone may
+accept M12.
 
 ## Authorization boundary
 
-M12–M18 remain locked. See [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).
+M13–M18 remain locked. See [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).

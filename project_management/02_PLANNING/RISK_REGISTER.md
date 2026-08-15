@@ -12,7 +12,10 @@
 | R-008 | External index disagreement | High | Medium | Source hierarchy, exact blocks, validation warning, raw balances primary | Leonardo | ACCEPTED / MONITORED |
 | R-009 | Historical backtest overfitting | Medium | High | Future multi-window and out-of-sample testing | Leonardo | DEFERRED CONTROL |
 | R-010 | Automation exceeds authorized role | Low | Critical | Human decision gate; no wallet or transaction execution | Leonardo | CONTROLLED |
-| R-011 | Valuation currency departs from unit value | Low | High | M11 names the valuation currency and explicitly treats USDC as USD at par; no capital signal | Leonardo | ACTIVE |
+| R-011 | Valuation currency departs from unit value | Low | High | M11 names the valuation currency and explicitly treats USDC as USD at par; no capital signal | Leonardo | ACCEPTED / MONITORED |
+| R-012 | Observed M12 result is mistaken for future profitability or an entry signal | High | Critical | Analytical-only labels; no prediction, duration, traffic light, or recommendation; M13+ locked | Leonardo | ACTIVE |
+| R-013 | USDC-round-trip incremental comparator is mistaken for absolute P&L versus holding 100% USDC | Medium | High | Baseline documented in code, reports, decisions, and validation; directional WETH P&L excluded | Leonardo | ACTIVE |
 
-All 11 risks remain tracked. Highest priority: R-001, R-003, R-006, and R-010.
+All 13 risks remain tracked. Highest priority: R-001, R-003, R-006, R-010,
+and R-012.
 Leonardo accepts residual risk and approves response changes.

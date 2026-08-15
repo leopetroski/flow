@@ -1,13 +1,14 @@
 # Treasure Hunter
 
 Treasure Hunter is the read-only Python migration of the validated V0.7 Colab
-prototype plus the M11 Impermanent Loss technical candidate. Raw Base RPC data
-is the primary sensor. The Graph is an independent exact-block check and never
-replaces the on-chain token-balance TVL result.
+prototype, the accepted M11 Impermanent Loss engine, and the technically
+complete M12 Net Opportunity candidate. Raw Base RPC data is the primary sensor. The
+Graph is an independent exact-block check and never replaces the on-chain
+token-balance TVL result.
 
 The application never connects a wallet, reads a private key, signs a
-transaction, moves capital, or executes a transaction. M11 is technically
-complete and analytical only; no PM acceptance is recorded, and the project is
+transaction, moves capital, or executes a transaction. M12 PM acceptance is not
+recorded. M12 is analytical only, does not predict future profitability, and is
 not ready for capital action.
 
 ## Setup
@@ -36,6 +37,7 @@ python -m treasure_hunter.tvl_proof
 python -m treasure_hunter.fee_capture
 python -m treasure_hunter.cycle_cost
 python -m treasure_hunter.impermanent_loss
+python -m treasure_hunter.net_opportunity
 python -m unittest discover -s tests -v
 ```
 
@@ -51,6 +53,9 @@ Run the stages in this order:
 5. `treasure_hunter.impermanent_loss` reuses the V0.6 liquidity and initialized
    range, reads the same historical Base blocks, and writes
    `impermanent_loss_m11.json`.
+6. `treasure_hunter.net_opportunity` verifies compatible component reports and
+   writes the two-scenario analytical aggregation to
+   `net_opportunity_m12.json`.
 
 ## M11 Impermanent Loss method
 
@@ -68,6 +73,28 @@ IL percent = (LP value / HODL value - 1) * 100
 For WETH/USDC, USDC is treated as USD at par. M11 excludes trading/captured
 fees, gas, swaps, slippage, entry/exit costs, and full-cycle costs. It is not a
 net-return or capital-decision engine.
+
+## M12 Net Opportunity method
+
+M12 preserves the M11 sign convention and converts negative IL into a positive
+loss before aggregation:
+
+```text
+IL Loss = max(0, -IL)
+Net Opportunity = Captured Fees - Full Cycle Cost - IL Loss
+```
+
+The balanced-inventory scenario assumes the required WETH/USDC inventory is
+already held and uses M7 LP entry/exit costs. The USDC-round-trip scenario adds
+the corresponding M7 entry/exit swap friction and gas. Its comparator is an
+incremental, frictionless spot rebalance into and out of the M11 token
+composition; it is not absolute P&L versus holding 100% USDC. Directional WETH
+price P&L is outside M12.
+
+Fee Capture, Full Cycle Cost, and Impermanent Loss remain separate sources.
+The aggregator does not recalculate their formulas. Its result states describe
+only the observed analytical window; they are not trade recommendations or
+production traffic lights.
 
 Generated artifacts go in `reports/`. A missing Graph key is reported as
 `GRAPH_KEY_MISSING`; it cannot silently promote a scan to validated status.

@@ -5,9 +5,11 @@
 - **V0.7 baseline / M1–M9:** ACCEPTED
 - **M10 Local Graph Validation:** ACCEPTED / COMPLETE
   (`PASS_WITH_TVL_INDEX_WARNING`; residual R-008 accepted and monitored)
-- **M11 Impermanent Loss:** COMPLETE — TECHNICAL RESULT PASS;
+- **M11 Impermanent Loss:** ACCEPTED / COMPLETE (technical result `PASS`;
+  documented residual risks accepted and monitored)
+- **M12 Net Opportunity:** COMPLETE — TECHNICAL RESULT PASS;
   LEONARDO PM ACCEPTANCE NOT RECORDED
-- **M12–M18:** LOCKED / NOT STARTED
+- **M13–M18:** LOCKED / NOT STARTED
 - **Overall MVP / M18:** NOT ACCEPTED
 
 ## Conceptual MVP acceptance
@@ -24,9 +26,10 @@ safety, issues, and risks. Money Bag / ChatGPT advises. Codex cannot self-approv
 a milestone or capital decision.
 
 M10 closure and its R-008 residual-risk treatment were formally accepted by
-Leonardo before M11 authorization. M11 technical completion does not record
-Leonardo PM acceptance, accept the overall MVP, authorize capital action, or
-unlock M12.
+Leonardo before M11 authorization. Leonardo later accepted M11 closure and its
+documented residual risks before authorizing M12. M12 technical completion does
+not record M12 PM acceptance, accept the overall MVP, authorize capital action,
+or unlock M13.
 
 ## Final conditions
 

@@ -4,16 +4,17 @@
 
 | Field | State |
 |---|---|
-| Version | V0.8 M11 technical candidate; V0.7 accepted baseline |
-| Active milestone | None — M11 technically complete; M12 locked |
+| Version | V0.9 M12 technical closure; V0.7 accepted baseline |
+| Active milestone | None — M12 technically complete; M13 locked |
 | M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
-| M11 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
-| Blocker | M12 requires separate Money Bag review and Leonardo approval |
-| Next milestone | M12 — Net Opportunity Engine, LOCKED |
-| Financial limitation | IL is isolated and not integrated into net economics |
+| M11 status | COMPLETE AND PM ACCEPTED |
+| M12 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| Blocker | M13 requires M12 acceptance and separate Leonardo approval |
+| Next milestone | M13 — Historical Backtesting, LOCKED |
+| Financial limitation | Observed net economics do not predict opportunity duration or future performance |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
 
-V0.8 work is limited to the authorized M11 technical candidate. Formal project
+V0.9 work is limited to the authorized M12 technical candidate. Formal project
 history and controls are under
 [`project_management/`](project_management/).
 
@@ -31,6 +32,8 @@ history and controls are under
 - `src/treasure_hunter/cycle_cost.py` — V0.7 full-cycle costs and break-even.
 - `src/treasure_hunter/impermanent_loss.py` — fee-free concentrated-liquidity
   IL reconstruction and historical analytical example.
+- `src/treasure_hunter/net_opportunity.py` — compatible-report validation and
+  two-scenario aggregation of fees, cycle cost, and IL loss.
 - `src/treasure_hunter/report.py` — text and JSON report generation.
 - `src/treasure_hunter/cli.py` and `scripts/` — read-only entry points.
 - `config/` — public example configuration only.
@@ -55,7 +58,10 @@ history and controls are under
 - M11 position reconstruction below, inside, and above the range using the
   existing `LiquidityAmounts` implementation.
 - Fee-free LP-versus-HODL valuation with deterministic boundary and decimal
-  tests. M11 remains a technical result pending PM acceptance.
+  tests. M11 is complete and PM accepted.
+- M12 sign-safe aggregation using `IL Loss = max(0, -IL)`, strict component
+  reconciliation, explicit scenario baselines, and no-double-counting
+  boundaries. M12 technical result is `PASS`; PM acceptance is pending.
 - Read-only operation with no wallet, key, signing, or transaction path.
 
 ## Latest observed live state
@@ -75,5 +81,9 @@ history and controls are under
   on-chain balances remain authoritative.
 - M11 historical $1,000 example used Base blocks `49998329` to `49998929`,
   remained `IN_RANGE`, and produced IL of `-$0.016601` (`-0.00165913%`).
-- M11 is complete with technical result `PASS`; PM acceptance is not recorded,
-  M12 remains locked, and the project remains not ready for capital action.
+- M11 is complete and PM accepted, including its documented residual risks.
+- The same M11 window produced M12 balanced-inventory net opportunity of
+  `-$0.018298` (`-0.00182984%`) and USDC-round-trip net opportunity of
+  `-$0.171378` (`-0.01713783%`); both states were `NET_NEGATIVE`.
+- M12 is complete with technical result `PASS`; PM acceptance is not recorded,
+  M13 remains locked, and the project remains not ready for capital action.

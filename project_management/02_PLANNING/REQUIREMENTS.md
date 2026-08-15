@@ -12,10 +12,11 @@
 | REQ-008 | Estimate position liquidity for target capital and range | V0.6 | Critical | IMPLEMENTED | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | $1,000 simulation PASS / ACCEPTED |
 | REQ-009 | Calculate full-cycle costs | V0.7 | Critical | IMPLEMENTED | `src/treasure_hunter/cycle_cost.py` | Live V0.7 run | PASS / ACCEPTED |
 | REQ-010 | Calculate break-even time | V0.7 | Critical | IMPLEMENTED | `src/treasure_hunter/cycle_cost.py` | Live V0.7 run | PASS / ACCEPTED |
-| REQ-011 | Include Impermanent Loss before economically actionable GREEN | Charter | Critical | IMPLEMENTED | `src/treasure_hunter/impermanent_loss.py` | `tests/test_impermanent_loss.py`; historical exact-block example | M11 COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| REQ-011 | Include Impermanent Loss before economically actionable GREEN | Charter | Critical | IMPLEMENTED | `src/treasure_hunter/impermanent_loss.py` | `tests/test_impermanent_loss.py`; historical exact-block example | M11 PASS / ACCEPTED |
 | REQ-012 | Do not expose secrets | Safety rules | Critical | IMPLEMENTED | Environment loading and `.gitignore` | Staged secret scan | PASS / ACCEPTED |
 | REQ-013 | Remain read-only until separately approved | Safety rules | Critical | IMPLEMENTED | Application architecture | Safety scan | PASS / ACCEPTED |
 | REQ-014 | Prohibit autonomous capital movement | Leonardo | Critical | IMPLEMENTED | Governance and absence of execution path | Safety scan | PASS / ACCEPTED |
+| REQ-015 | Aggregate captured fees, scenario-specific cycle cost, and IL loss without double counting | M12 authorization | Critical | IMPLEMENTED | `src/treasure_hunter/net_opportunity.py` | `tests/test_net_opportunity.py`; historical analytical example | M12 COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
 
-Summary: **14 registered; 11 accepted; 2 partial; 1 technically complete with
+Summary: **15 registered; 12 accepted; 2 partial; 1 technically complete with
 PM acceptance not recorded.**

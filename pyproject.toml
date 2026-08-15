@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "treasure-hunter"
-version = "0.8.0.dev0"
+version = "0.9.0.dev0"
 description = "Read-only Base and Uniswap V3 opportunity analysis"
 requires-python = ">=3.10"
 dependencies = ["requests>=2.31,<3"]
@@ -15,6 +15,7 @@ treasure-tvl-proof = "treasure_hunter.tvl_proof:main"
 treasure-fee-capture = "treasure_hunter.fee_capture:main"
 treasure-full-cycle = "treasure_hunter.cycle_cost:main"
 treasure-impermanent-loss = "treasure_hunter.impermanent_loss:main"
+treasure-net-opportunity = "treasure_hunter.net_opportunity:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
