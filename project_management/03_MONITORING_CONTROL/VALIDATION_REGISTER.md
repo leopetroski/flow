@@ -11,11 +11,13 @@
 | VAL-007 | V0.7 / 2026-08-15 live rerun | Full-cycle cost | Quoter friction, empirical receipts, balanced/USDC scenarios, break-even | PASS | Impermanent Loss and duration excluded |
 | VAL-008 | 2026-08-15 | Python migration | 8 tests, compile/import checks, live scan/simulations, diff/secret review | PASS | Graph local run not included |
 | VAL-009 | M10 / 2026-08-15 | Local Base ↔ Graph | Base `50002051`; Graph head `50002111`; exact-block pool/window; volume `1.5192%`; price `0.0236%`; TVL `3.3437%`; 8 post-run tests | TECHNICAL RESULT: `PASS_WITH_TVL_INDEX_WARNING`; M10 COMPLETE | Indexed token-quantity/TVL divergence remains; on-chain ERC20 balances authoritative |
+| VAL-010 | M11 / 2026-08-15 | Fee-free concentrated-liquidity IL | 9 deterministic tests plus V0.6 $1,000 position replay at Base blocks `49998329`–`49998929`; P0 `$1,876.336079`; P1 `$1,878.533440`; IL `-$0.016601` / `-0.00165913%` | M11 COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded | USDC treated as USD at par; single analytical historical window; fees and all transaction/cycle costs excluded |
 
 Root [VALIDATION.md](../../VALIDATION.md) is the current operational summary.
 VAL-009 records successful Graph connectivity, exact-block availability, no
 reported indexing error, and a Graph head 60 blocks ahead of the Base
 observation. Raw Base RPC remains the primary blockchain source, on-chain ERC20
 balances remain the primary TVL source, and The Graph remains an independent
-validator. Leonardo's explicit closure review completed M10; it did not accept
-the overall MVP, residual risk, capital readiness, or M11 authorization.
+validator. Leonardo's explicit closure review completed M10. The residual R-008
+Graph index risk was subsequently accepted and documented when M11 was
+authorized; this did not accept the overall MVP or capital readiness.

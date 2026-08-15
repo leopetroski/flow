@@ -4,15 +4,17 @@
 
 | Field | State |
 |---|---|
-| Version | V0.7 migrated engineering baseline |
-| Active milestone | None — M10 complete; M11 locked |
+| Version | V0.8 M11 technical candidate; V0.7 accepted baseline |
+| Active milestone | None — M11 technically complete; M12 locked |
 | M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
-| Blocker | M11 requires separate Money Bag review and Leonardo approval |
-| Next milestone | M11 — Impermanent Loss Engine, LOCKED |
-| Financial limitation | Impermanent Loss not implemented |
+| M11 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| Blocker | M12 requires separate Money Bag review and Leonardo approval |
+| Next milestone | M12 — Net Opportunity Engine, LOCKED |
+| Financial limitation | IL is isolated and not integrated into net economics |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
 
-V0.8 has not started. Formal project history and controls are under
+V0.8 work is limited to the authorized M11 technical candidate. Formal project
+history and controls are under
 [`project_management/`](project_management/).
 
 ## Architecture
@@ -27,6 +29,8 @@ V0.8 has not started. Formal project history and controls are under
 - `src/treasure_hunter/fee_capture.py` — exact historical $1,000
   marginal-liquidity fee simulation.
 - `src/treasure_hunter/cycle_cost.py` — V0.7 full-cycle costs and break-even.
+- `src/treasure_hunter/impermanent_loss.py` — fee-free concentrated-liquidity
+  IL reconstruction and historical analytical example.
 - `src/treasure_hunter/report.py` — text and JSON report generation.
 - `src/treasure_hunter/cli.py` and `scripts/` — read-only entry points.
 - `config/` — public example configuration only.
@@ -48,6 +52,10 @@ V0.8 has not started. Formal project history and controls are under
 - Marginal-liquidity share and self-impact proxy.
 - Quoter-based entry/exit friction, empirical Base receipt costs, V0.7 gas
   fallbacks, full-cycle costs, and break-even calculations.
+- M11 position reconstruction below, inside, and above the range using the
+  existing `LiquidityAmounts` implementation.
+- Fee-free LP-versus-HODL valuation with deterministic boundary and decimal
+  tests. M11 remains a technical result pending PM acceptance.
 - Read-only operation with no wallet, key, signing, or transaction path.
 
 ## Latest observed live state
@@ -63,5 +71,9 @@ V0.8 has not started. Formal project history and controls are under
 - Exact-block differences were volume `1.5192%`, price `0.0236%`, and TVL
   `3.3437%`.
 - M10 technical result is `PASS_WITH_TVL_INDEX_WARNING`; Leonardo's closure
-  review recorded M10 as complete. The TVL warning remains explicit, on-chain
-  balances remain authoritative, and M11 remains locked.
+  review recorded M10 as complete. The TVL warning remains explicit and
+  on-chain balances remain authoritative.
+- M11 historical $1,000 example used Base blocks `49998329` to `49998929`,
+  remained `IN_RANGE`, and produced IL of `-$0.016601` (`-0.00165913%`).
+- M11 is complete with technical result `PASS`; PM acceptance is not recorded,
+  M12 remains locked, and the project remains not ready for capital action.

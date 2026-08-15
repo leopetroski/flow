@@ -11,12 +11,12 @@
 ## Current approved delivery scope
 
 - Maintain the validated V0.7 baseline.
-- Complete M10 Local Base ↔ Graph Validation.
+- Implement and technically validate M11 fee-free Impermanent Loss.
 - Maintain tests, safety controls, reports, and project records.
 
 ## Locked until milestone approval
 
-- Impermanent Loss and all M11–M18 capabilities.
+- Net Opportunity and all M12–M18 capabilities.
 - Dashboard, notifications, and Position Guardian.
 
 ## Product exclusions

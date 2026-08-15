@@ -1,4 +1,4 @@
-# Treasure Hunter V0.7 Validation Status
+# Treasure Hunter V0.7 Baseline and M11 Validation Status
 
 ## Acceptance status
 
@@ -19,13 +19,36 @@
 | Read-only safety scan | PASS |
 | Staged secret scan | PASS |
 | Live Base ↔ The Graph validation | PASS_WITH_TVL_INDEX_WARNING (technical) |
+| M11 fee-free Impermanent Loss engine | COMPLETE — TECHNICAL RESULT PASS |
+| M11 historical $1,000 example | PASS (analytical only) |
 
 ## Latest automated tests
 
-Eight unit tests passed in the post-M10 rerun, covering the migrated notebook
-assertions, constructible data models, TickMath at tick zero, negative tick
-compression, liquidity amount branching, `feeGrowthInside`, and validation
-percentage handling.
+Seventeen unit tests passed. The nine M11 tests cover no price change, in-range
+composition and IL, below/above-range terminal composition, exact boundaries,
+WETH/USDC decimals, initial-inventory consistency, required direct inputs, and
+cross-checking against the existing `LiquidityAmounts` implementation. The
+eight V0.7 regression tests also remain green.
+
+## M11 technical validation
+
+**M11 STATUS: COMPLETE — TECHNICAL RESULT PASS**
+
+Leonardo PM acceptance is not recorded. Technical completion does not unlock
+M12 or authorize capital action.
+
+- Historical source: existing V0.6 hypothetical $1,000 position.
+- Exact Base blocks: `49998329` to `49998929`.
+- P0: `$1,876.336079`; P1: `$1,878.533440`; change: `0.117109%`.
+- Initialized range: `$1,836.885694` to `$1,914.716376`.
+- Initial inventory: `0.260082960841 WETH + 511.996957 USDC`.
+- Final LP inventory: `0.244977824487 WETH + 540.355860 USDC`.
+- HODL value: `$1,000.571496`; LP value: `$1,000.554895`.
+- IL: `-$0.016601` (`-0.00165913%`); state: `IN_RANGE`.
+
+M11 isolates IL. Trading fees, captured LP fees, gas, swap costs, slippage,
+entry/exit costs, and full-cycle costs are excluded. The example is analytical,
+not a forecast or capital recommendation. M12 remains locked.
 
 ## Latest live execution
 
@@ -65,6 +88,7 @@ Formal validation evidence IDs are maintained in
 
 Leonardo's M10 closure review accepted this technical result. This milestone
 closure is not overall MVP acceptance, residual-risk acceptance, capital
-readiness, or authorization to start M11. M11 remains locked.
+readiness, or automatic authorization of later milestones. M11 was subsequently
+authorized separately; M12 remains locked.
 
 **Current project signal: NOT READY FOR CAPITAL ACTION.**

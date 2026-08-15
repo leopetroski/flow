@@ -3,9 +3,11 @@
 ## Current state
 
 - **V0.7 baseline / M1–M9:** ACCEPTED
-- **M10 Local Graph Validation:** TECHNICALLY ACCEPTED / COMPLETE
-  (`PASS_WITH_TVL_INDEX_WARNING`)
-- **M11–M18:** LOCKED / NOT STARTED
+- **M10 Local Graph Validation:** ACCEPTED / COMPLETE
+  (`PASS_WITH_TVL_INDEX_WARNING`; residual R-008 accepted and monitored)
+- **M11 Impermanent Loss:** COMPLETE — TECHNICAL RESULT PASS;
+  LEONARDO PM ACCEPTANCE NOT RECORDED
+- **M12–M18:** LOCKED / NOT STARTED
 - **Overall MVP / M18:** NOT ACCEPTED
 
 ## Conceptual MVP acceptance
@@ -21,9 +23,10 @@ Leonardo Petroski accepts milestones after reviewing scope, tests, validation,
 safety, issues, and risks. Money Bag / ChatGPT advises. Codex cannot self-approve
 a milestone or capital decision.
 
-M10 closure was recorded from Leonardo's explicit technical review. It does not
-accept the overall MVP, accept residual risks, authorize capital action, or
-unlock M11.
+M10 closure and its R-008 residual-risk treatment were formally accepted by
+Leonardo before M11 authorization. M11 technical completion does not record
+Leonardo PM acceptance, accept the overall MVP, authorize capital action, or
+unlock M12.
 
 ## Final conditions
 

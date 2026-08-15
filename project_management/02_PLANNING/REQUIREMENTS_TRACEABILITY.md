@@ -12,7 +12,7 @@
 | REQ-008 | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | LiquidityAmounts and $1,000 simulation | PASS |
 | REQ-009 | `src/treasure_hunter/cycle_cost.py` | Live integration run | Balanced and USDC round-trip costs produced | PASS |
 | REQ-010 | `src/treasure_hunter/cycle_cost.py` | Live integration run | Break-even values produced | PASS |
-| REQ-011 | — | — | [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md) | LOCKED |
+| REQ-011 | `src/treasure_hunter/impermanent_loss.py` | `tests/test_impermanent_loss.py`; exact-block V0.6 position replay | 9 deterministic tests; Base blocks `49998329`–`49998929`; IL `-0.00165913%` | M11 COMPLETE — TECHNICAL RESULT PASS |
 | REQ-012 | Environment loading and `.gitignore` | Staged secret review | No credential values found | PASS |
 | REQ-013 | Application and scripts | Read-only code scan | No wallet/signing/submission path | PASS |
 | REQ-014 | Charter, `AGENTS.md`, application | Governance and code scan | Leonardo-only capital authority | PASS |

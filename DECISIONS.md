@@ -62,8 +62,22 @@ or be mistaken for stable fixtures.
 
 ## Milestone changes require approval
 
-**Decision:** V0.8 and Impermanent Loss remain locked pending explicit Money Bag
-approval.
+**Decision:** M11 Impermanent Loss was explicitly authorized after M10 closure.
+M12 and later milestones remain locked pending separate approval.
 
 **Reason:** New financial logic requires a separate scope, review, validation,
 and commit history.
+
+## M11 Impermanent Loss isolation
+
+**Decision:** Compare the unchanged V3 liquidity position at P1 with HODL of
+the exact initial token inventory. Value token0 at P1 and token1 at one unit of
+the named valuation currency. Define IL as `LP - HODL` and the percentage as
+`(LP / HODL - 1) * 100`.
+
+Trading/captured fees, gas, swaps, slippage, entry/exit costs, and V0.7
+full-cycle costs are excluded from M11.
+
+**Reason:** IL is inventory divergence caused by the AMM position. Mixing fees
+or transaction costs into it would prevent independent validation and could
+misstate IL as positive performance.
