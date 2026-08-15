@@ -1,23 +1,30 @@
 # Scope
 
-## Product scope
+## Planned product scope
 
-A read-only Python system that scans Base WETH/USDC Uniswap V3 pools, validates
-indexed data independently, estimates historical marginal fee capture, and
-calculates full-cycle cost and break-even.
+- Base, Uniswap V3, and initial WETH/USDC markets.
+- Pool sensing, exact-block state, data health, Graph/TVL validation.
+- Position fee capture, active liquidity, range math, cycle cost, break-even.
+- Approved future work: Impermanent Loss, backtesting, duration, absolute
+  opportunity quality, decision support, alerts, and position monitoring.
 
-## Current approved scope
+## Current approved delivery scope
 
 - Maintain the validated V0.7 baseline.
-- Complete M10 Local Graph Validation.
+- Complete M10 Local Base ↔ Graph Validation.
 - Maintain tests, safety controls, reports, and project records.
 
-## Out of scope until unlocked
+## Locked until milestone approval
 
-- Impermanent Loss and all M11–M16 capabilities.
-- Wallet integration, signing, transaction execution, or capital movement.
-- Autonomous capital recommendations or decisions.
-- New assets, chains, protocols, or financial formulas.
+- Impermanent Loss and all M11–M18 capabilities.
+- Dashboard, notifications, and Position Guardian.
 
-Detailed current engineering scope is maintained in
-[PROJECT_STATE.md](../../PROJECT_STATE.md).
+## Product exclusions
+
+- Wallet custody, private keys, signing, or capital movement.
+- Autonomous entry, rebalancing, exit, token approvals, or capital decisions.
+- Uniswap V4, Aerodrome, multi-chain expansion, commercial SaaS, mobile app,
+  and production trading infrastructure.
+
+Out-of-scope work requires formal change approval. Current engineering state is
+maintained in [PROJECT_STATE.md](../../PROJECT_STATE.md).

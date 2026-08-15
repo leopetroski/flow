@@ -1,5 +1,8 @@
 # Treasure Hunter Architectural Decisions
 
+Formal decision IDs and concise rationale are maintained in
+[`project_management/03_MONITORING_CONTROL/DECISION_REGISTER.md`](project_management/03_MONITORING_CONTROL/DECISION_REGISTER.md).
+
 ## Raw Base RPC is authoritative for TVL
 
 **Decision:** Calculate primary pool TVL from exact-block ERC-20 balances read

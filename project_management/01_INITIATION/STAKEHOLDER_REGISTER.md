@@ -1,10 +1,15 @@
 # Stakeholder Register
 
-| Stakeholder | Role | Authority / interest | Engagement |
-|---|---|---|---|
-| Leonardo Petroski | Project Owner, Sponsor, Project Manager | Approves scope, milestones, risk acceptance, releases, and all capital decisions | Decision maker; review at gates |
-| Codex | Development Agent | Implements only approved scope; tests, documents, and reports evidence | Execute and escalate |
-| Money Bag / ChatGPT | Project and Validation Advisor | Advises on project direction and validation; approval required before locked milestones open | Consult at milestone gates |
-| Future user/operator | Decision-support consumer | Requires clear, auditable, non-autonomous outputs | Inform through README and validation records |
+| Stakeholder | Type / role | Interest / influence | Responsibility or dependency | Engagement |
+|---|---|---|---|---|
+| Leonardo Petroski | Project Owner, Sponsor, Project Manager, Capital Authority | High / High | Final scope, milestone, risk, release, and capital decisions | Approve at gates |
+| Codex | Development Agent | High / Medium | Approved implementation, testing, debugging, evidence, documentation | Execute and escalate; technical authority only |
+| Money Bag / ChatGPT | Project and Validation Advisor | High / High | Architecture, economics, PM checkpoints, risk and validation review | Advisory checkpoint |
+| Base | External technical dependency | High / High | Network and contract-state availability | Monitor chain/RPC health |
+| Uniswap | External technical dependency | High / High | V3 contracts, event and math semantics | Pin validated contracts/behavior |
+| The Graph | External technical dependency | Medium / Medium | Independent indexed validation | Monitor schema, indexing, key and cost |
+| RPC providers | External service dependency | High / Medium | Live and historical Base access | Use explicit failures and fallback providers |
+| Future hosting/notification providers | Deferred external dependency | Low / Low | Not selected; required only by locked product milestones | Evaluate after approval; no fabricated pricing |
 
-No agent has authority to move capital or execute transactions.
+External platforms are dependencies, not project team members. No agent has
+authority to move capital or execute transactions.

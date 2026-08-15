@@ -2,21 +2,23 @@
 
 | ID | Milestone | Status | Exit / gate |
 |---|---|---|---|
-| M1 | Architecture | COMPLETE | Baseline architecture defined |
-| M2 | Base sensor | COMPLETE | Base RPC sensor validated |
-| M3 | Multi-pool screening | COMPLETE | Configured fee tiers scanned |
-| M4 | Graph validation | COMPLETE | Independent validation implemented |
-| M5 | TVL investigation | COMPLETE | Discrepancy method documented |
-| M6 | $1,000 Fee Capture | COMPLETE | Exact historical simulation validated |
-| M7 | Full Cycle Cost / Break-even | COMPLETE | V0.7 cost model validated |
-| M8 | Python migration | COMPLETE | Clean application structure accepted |
-| M9 | Git / automated tests | COMPLETE | Git baseline and tests accepted |
-| M10 | Local Graph Validation | IN PROGRESS | Environment-keyed exact-block run accepted |
-| M11 | Impermanent Loss | LOCKED | Money Bag and Project Manager approval required |
-| M12 | Net Opportunity Engine | LOCKED | Prior milestone acceptance and approval required |
-| M13 | Historical Backtesting | LOCKED | Prior milestone acceptance and approval required |
-| M14 | Decision / Traffic Light | LOCKED | Prior milestone acceptance and approval required |
-| M15 | Dashboard / Notifications | LOCKED | Prior milestone acceptance and approval required |
-| M16 | MVP Acceptance | LOCKED | All MVP requirements validated and Sponsor accepts |
+| M1 | Concept & Architecture | COMPLETE | Read-only human-in-loop architecture established |
+| M2 | Base Blockchain Sensor | COMPLETE | Chain 8453 and live sensor validated |
+| M3 | Multi-Pool Screening | COMPLETE | WETH/USDC fee tiers scanned |
+| M4 | Independent Graph Validation Architecture | COMPLETE | Independent exact-block validator implemented |
+| M5 | TVL Discrepancy Investigation | COMPLETE | Token quantity/index warning established |
+| M6 | Exact $1,000 Fee Capture | COMPLETE | Position capture and self-impact validated |
+| M7 | Full Cycle Cost + Break-even | COMPLETE | V0.7 scenarios validated |
+| M8 | Colab → Python Engineering Migration | COMPLETE | Structured application accepted |
+| M9 | Git + Automated Test Structure | COMPLETE | Baseline commit and tests accepted |
+| M10 | Local Base ↔ Graph Validation | IN PROGRESS | Environment-keyed exact-block evidence accepted |
+| M11 | Impermanent Loss Engine | LOCKED | M10 complete; clean `main`; docs updated; Money Bag review; Leonardo approval |
+| M12 | Net Opportunity Engine | LOCKED | Prior milestone accepted and separately approved |
+| M13 | Historical Backtesting | LOCKED | Prior milestone accepted and separately approved |
+| M14 | Absolute Opportunity Quality + Decision Engine | LOCKED | Prior milestone accepted and separately approved |
+| M15 | GREEN / YELLOW / RED Production Logic | LOCKED | Required economics and risk evidence accepted |
+| M16 | Dashboard + Notifications | LOCKED | Production logic accepted and delivery approved |
+| M17 | Position Guardian | LOCKED | Monitoring scope and safety accepted |
+| M18 | MVP Acceptance | LOCKED | Requirements, risks, validation, and Sponsor acceptance complete |
 
-The authoritative next-milestone lock is [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).
+The active authorization boundary is [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).

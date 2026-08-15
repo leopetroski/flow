@@ -1,17 +1,20 @@
-# Requirements
+# Requirements Register
 
-| ID | Requirement | Acceptance basis |
-|---|---|---|
-| R-01 | Operate on Base chain ID 8453 | Live chain check |
-| R-02 | Scan configured WETH/USDC Uniswap V3 fee tiers | Live scan report |
-| R-03 | Use raw Base RPC balances as primary TVL | Code and validation review |
-| R-04 | Use The Graph only as independent exact-block validation | Exact-block evidence |
-| R-05 | Preserve initialized-boundary, `feeGrowthInside`, $1,000 marginal fee capture | Tests and live report |
-| R-06 | Preserve self-impact, full-cycle cost, and break-even logic | Tests and live report |
-| R-07 | Remain read-only with no wallet, keys, capital movement, or execution | Safety scan |
-| R-08 | Load secrets only from environment variables | Secret scan |
-| R-09 | Fail explicitly when validation or dependencies are unavailable | Error-state evidence |
-| R-10 | Require human approval for capital decisions | Governance review |
-| R-11 | Require Project Manager and milestone approval before new financial logic | Change record |
+| ID | Description | Source | Priority | Status | Implementation reference | Test reference | Evidence / acceptance |
+|---|---|---|---|---|---|---|---|
+| REQ-001 | Verify Base chain ID 8453 before live use | V0.1 | Critical | IMPLEMENTED | `src/treasure_hunter/cli.py` | `scripts/live_test.py` | Live chain check PASS / ACCEPTED |
+| REQ-002 | Fail safely if Base RPC data is unavailable or stale | Safety rules | Critical | PARTIAL | `src/treasure_hunter/base_rpc.py`, `src/treasure_hunter/cli.py` | Live failure behavior | Unavailable is explicit; stale/freshness gate pending / NOT ACCEPTED |
+| REQ-003 | Preserve block number and timestamp for market observations | V0.5 | High | PARTIAL | `src/treasure_hunter/base_rpc.py`, `src/treasure_hunter/uniswap_v3.py` | — | Blocks preserved; observation timestamp traceability incomplete / NOT ACCEPTED |
+| REQ-004 | Compare independent sources at the same block/window | V0.5 | Critical | IMPLEMENTED | `src/treasure_hunter/validation.py`, `src/treasure_hunter/tvl_proof.py` | `tests/test_validation.py` | Historical exact-block evidence PASS; local M10 pending / ACCEPTED BASELINE |
+| REQ-005 | Use on-chain token balances as primary pool TVL accounting | V0.5.3 | Critical | IMPLEMENTED | `src/treasure_hunter/uniswap_v3.py`, `src/treasure_hunter/tvl_proof.py` | Historical proof | TVL Proof PASS / ACCEPTED |
+| REQ-006 | Never equate pool fee activity with position fee capture | V0.4–V0.6 | Critical | IMPLEMENTED | `src/treasure_hunter/uniswap_v3.py`, `src/treasure_hunter/fee_capture.py` | `tests/test_math.py` | Model boundary validated / ACCEPTED |
+| REQ-007 | Estimate historical LP fees with `feeGrowthInside` | V0.6 | Critical | IMPLEMENTED | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | Unit and live simulation PASS / ACCEPTED |
+| REQ-008 | Estimate position liquidity for target capital and range | V0.6 | Critical | IMPLEMENTED | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | $1,000 simulation PASS / ACCEPTED |
+| REQ-009 | Calculate full-cycle costs | V0.7 | Critical | IMPLEMENTED | `src/treasure_hunter/cycle_cost.py` | Live V0.7 run | PASS / ACCEPTED |
+| REQ-010 | Calculate break-even time | V0.7 | Critical | IMPLEMENTED | `src/treasure_hunter/cycle_cost.py` | Live V0.7 run | PASS / ACCEPTED |
+| REQ-011 | Include Impermanent Loss before economically actionable GREEN | Charter | Critical | LOCKED | Not implemented | Not created | M11 locked / NOT ACCEPTED |
+| REQ-012 | Do not expose secrets | Safety rules | Critical | IMPLEMENTED | Environment loading and `.gitignore` | Staged secret scan | PASS / ACCEPTED |
+| REQ-013 | Remain read-only until separately approved | Safety rules | Critical | IMPLEMENTED | Application architecture | Safety scan | PASS / ACCEPTED |
+| REQ-014 | Prohibit autonomous capital movement | Leonardo | Critical | IMPLEMENTED | Governance and absence of execution path | Safety scan | PASS / ACCEPTED |
 
-Implementation detail remains governed by [AGENTS.md](../../AGENTS.md).
+Summary: **14 registered; 11 accepted; 2 partial; 1 locked/pending.**

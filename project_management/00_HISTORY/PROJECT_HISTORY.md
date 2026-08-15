@@ -1,0 +1,29 @@
+# Project History
+
+Treasure Hunter began as the **Base LP Opportunity Radar / Guardian** and was
+later renamed **Treasure Hunter — Finding the hidden treasures.** Human approval
+has always remained mandatory. This record preserves failures and corrections
+because they are validation evidence, not blemishes to erase.
+
+## Evolution
+
+| Stage | What changed | Failure / discovery | Correction / evidence |
+|---|---|---|---|
+| Early architecture | Market → Sensor → Controller → Parameters → Decision → Human → future actuator → feedback | Pool metrics alone could not answer position economics | Kept the human decision gate and separated sensing from future execution |
+| V0.1 | First live Uniswap V3 test on Base | Wrong V3 Factory configuration; public RPC returned 429 responses | Correct Factory, chain ID 8453 check, retry and fallback RPC behavior |
+| V0.2 | Live WETH/USDC price, range, swaps, TVL, fee proxy, and gas | Percentage acceleration exploded when prior activity approached zero | Replaced unstable percentage behavior in V0.3 |
+| V0.3 | Categorical fee momentum and scoring guard | Single-pool scoring was not meaningful | Added `LOW_ACTIVITY`, `NEW_BURST`, `RISING`, `SURGING`, `STABLE`, `FALLING`, `FALLING_FAST`; required comparison set |
+| V0.4 | Multi-fee-tier WETH/USDC screening and traffic lights | A relative winner could score 100/100 without good absolute economics | Declared traffic lights screening-only; separated relative rank from absolute opportunity quality |
+| V0.5 | Base RPC ↔ The Graph validation with Revert as visual third check | Asynchronous source comparison was misleading | Made exact pool/block/window alignment mandatory |
+| V0.5.1–V0.5.2 | Protected Graph credentials and native V3 schema | Incompatible Graph schema selection | Moved `GRAPH_API_KEY` to protected environment/Colab Secrets and selected compatible schema |
+| V0.5.3 TVL Proof | Same-block balance, quantity, protocol-fee, price, and TVL investigation | Graph TVL differed by about 3.3% | Price/protocol fees were negligible; token quantity/indexing difference identified; on-chain balances retained as primary TVL |
+| V0.6 | Historical $1,000 Fee Capture Simulator | Pool fee activity was not position fee capture | Added initialized ticks, liquidity math, `feeGrowthInside`, attributable fees, and marginal self-impact |
+| V0.7 | Full Cycle Cost + Break-even | Gross fees omitted entry/exit economics | Added swap quotes/friction, LP costs, empirical Base receipt costs, balanced and USDC round-trip scenarios, break-even |
+| Engineering migration | Colab replaced as primary engineering environment | Mechanical extraction initially omitted dataclass decorators, a constant, and a standard-library import | Added import/live checks and regression coverage; Python/Git baseline accepted in `9f91c82` |
+| Current | M10 Local Base ↔ Graph Validation | Local Codex process lacks `GRAPH_API_KEY` | Explicit `GRAPH_KEY_MISSING`; configuration blocker remains open and financial engine is not marked failed |
+
+## Current boundary
+
+Impermanent Loss, duration forecasting, net opportunity quality, production
+traffic lights, monitoring, and execution remain outside the validated V0.7
+baseline. See [MILESTONES.md](../02_PLANNING/MILESTONES.md).

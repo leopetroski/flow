@@ -1,26 +1,32 @@
 # Project Acceptance
 
-## Current acceptance state
+## Current state
 
 - **V0.7 baseline / M1–M9:** ACCEPTED
-- **M10 Local Graph Validation:** NOT YET ACCEPTED (`GRAPH_KEY_MISSING`)
-- **M11–M16:** LOCKED / NOT STARTED
-- **Overall MVP / M16:** NOT ACCEPTED
+- **M10 Local Graph Validation:** NOT ACCEPTED (`GRAPH_KEY_MISSING`)
+- **M11–M18:** LOCKED / NOT STARTED
+- **Overall MVP / M18:** NOT ACCEPTED
+
+## Conceptual MVP acceptance
+
+MVP acceptance eventually requires validated data, position fee capture,
+full-cycle costs, Impermanent Loss, opportunity duration, absolute economic
+quality, historical backtesting, fail-safe decision logic, traceability, and
+accepted residual risk. Code execution alone is insufficient.
 
 ## Acceptance authority
 
-Leonardo Petroski, as Project Owner / Sponsor / Project Manager, accepts
-milestones after reviewing scope, tests, validation evidence, safety controls,
-open issues, and residual risks. Money Bag / ChatGPT provides project and
-validation advice. Codex cannot self-approve a milestone or capital decision.
+Leonardo Petroski accepts milestones after reviewing scope, tests, validation,
+safety, issues, and risks. Money Bag / ChatGPT advises. Codex cannot self-approve
+a milestone or capital decision.
 
-## Mandatory final conditions
+## Final conditions
 
-- Requirements traceability is complete.
-- All required validation events pass or have explicitly accepted residual risk.
-- No wallet, private key, autonomous transaction execution, or secret leakage exists.
-- Human approval remains mandatory for capital decisions.
-- Sponsor records acceptance and date below.
+- Requirements and traceability complete.
+- Applicable unit, integration, live, failure-mode, and economic evidence passed.
+- No secret, wallet, private-key, signing, or autonomous execution exposure.
+- Diff and validation records reviewed; human capital gate preserved.
+- Sponsor acceptance recorded below.
 
 **MVP acceptance:** PENDING
 

@@ -47,3 +47,8 @@ balances remained the primary TVL source.
 
 The desired `PASS_WITH_TVL_INDEX_WARNING` state has not yet been demonstrated
 in the current environment.
+
+Formal validation evidence IDs are maintained in
+[`project_management/03_MONITORING_CONTROL/VALIDATION_REGISTER.md`](project_management/03_MONITORING_CONTROL/VALIDATION_REGISTER.md).
+
+**Current project signal: NOT READY FOR CAPITAL ACTION.**

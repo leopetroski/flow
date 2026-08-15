@@ -1,31 +1,44 @@
 # Project Charter
 
-## Purpose
+**Project:** Treasure Hunter
 
-Develop Treasure Hunter as a read-only, evidence-based Base/Uniswap V3
-opportunity analysis system. The current approved baseline is V0.7.
+**Tagline:** Finding the hidden treasures.
 
-## Governance
+**Sponsor / Project Owner / Project Manager:** Leonardo Petroski
 
-- **Project Owner / Sponsor / Project Manager:** Leonardo Petroski
-- **Development Agent:** Codex
-- **Project and Validation Advisor:** Money Bag / ChatGPT
-- **Capital authority:** Human approval is mandatory for every capital decision.
+**Development Agent:** Codex
 
-## Objectives
+**Project and Validation Advisor:** Money Bag / ChatGPT
 
-- Preserve validated V0.7 behavior and its audit trail.
-- Complete local Base-to-Graph validation before approving new financial logic.
-- Progress through controlled milestones with explicit approval and validation.
+## Purpose and business need
 
-## Constraints
+Develop a validated LP opportunity decision-support system. APR, volume, and TVL
+can make a pool look attractive without proving that a real concentrated-liquidity
+position will generate positive net economics.
 
-- Read-only: no wallet, private key, signing, capital movement, or autonomous transaction execution.
-- Secrets are environment-only and never committed.
-- Financial logic changes require a separately approved milestone.
-- Permanent engineering gates are defined in [AGENTS.md](../../AGENTS.md).
+## Primary objective
 
-## Success criteria
+Detect opportunities where expected position fee capture exceeds complete entry,
+exit, and risk costs with the required margin, and where expected opportunity
+duration exceeds break-even time:
 
-Milestones have explicit acceptance evidence, tests pass, safety gates remain
-intact, and Leonardo Petroski records milestone approval.
+`Expected Fee Capture - Full Cycle Cost - IL / Risk Allowance > Required Margin`
+
+`Expected Opportunity Duration > Break-even Time`
+
+## Delivery and authority
+
+The current product is read-only decision support. Leonardo alone approves scope,
+milestones, risks, releases, and every capital decision. Money Bag / ChatGPT is
+advisory. Codex executes approved engineering work and cannot unlock milestones.
+
+## High-level success
+
+- Required data, fee capture, costs, risks, and duration are validated.
+- Economic signals are evidence-based, explainable, and fail safe.
+- Tests, traceability, safety review, and Project Manager acceptance are complete.
+
+## Hard constraints
+
+No wallet, private key, signing, autonomous transaction execution, or capital
+movement. Secrets are environment-only. See [AGENTS.md](../../AGENTS.md).

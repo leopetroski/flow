@@ -1,11 +1,18 @@
 # Treasure Hunter Project State
 
-## Current version
+## Current control state
 
-Validated baseline: **Treasure Hunter V0.7**
+| Field | State |
+|---|---|
+| Version | V0.7 migrated engineering baseline |
+| Active milestone | M10 — Local Base ↔ Graph Validation |
+| Blocker | `GRAPH_API_KEY` unavailable in the local Codex environment |
+| Next milestone | M11 — Impermanent Loss Engine, LOCKED |
+| Financial limitation | Impermanent Loss not implemented |
+| Project signal | **NOT READY FOR CAPITAL ACTION** |
 
-The Colab prototype has been migrated into an installable, read-only Python
-project. V0.8 has not started.
+V0.8 has not started. Formal project history and controls are under
+[`project_management/`](project_management/).
 
 ## Architecture
 

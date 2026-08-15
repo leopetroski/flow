@@ -6,6 +6,10 @@ Treasure Hunter is a read-only Base and Uniswap V3 analysis application. The
 validated V0.7 financial behavior is the baseline and must remain unchanged
 unless a later milestone is explicitly approved.
 
+The repository is project memory. Current engineering state lives in
+`PROJECT_STATE.md` and `VALIDATION.md`; formal history, requirements, risks,
+issues, decisions, and acceptance live under `project_management/`.
+
 ## Safety gates
 
 - Never connect a wallet.
@@ -33,6 +37,8 @@ unless a later milestone is explicitly approved.
 - Keep generated reports, virtual environments, caches, and credentials out of Git.
 - Do not begin a new milestone without explicit Money Bag approval.
 - Impermanent Loss is not part of V0.7 and must not be implemented yet.
+- Do not present any signal as ready for capital action until the required
+  economic engine, including approved Impermanent Loss work, is validated and accepted.
 
 ## Required stopping behavior
 

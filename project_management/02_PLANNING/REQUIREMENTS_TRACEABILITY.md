@@ -1,15 +1,20 @@
 # Requirements Traceability
 
-| Requirement | Components / records | Current evidence | Status |
-|---|---|---|---|
-| R-01 | `base_rpc.py`, `cli.py` | [VALIDATION.md](../../VALIDATION.md) | PASS |
-| R-02 | `uniswap_v3.py`, `sensor.py` | Live scan record in [VALIDATION.md](../../VALIDATION.md) | PASS |
-| R-03 | `uniswap_v3.py`, [DECISIONS.md](../../DECISIONS.md) | Architecture review | PASS |
-| R-04 | `validation.py`, `tvl_proof.py` | Implementation validated; local keyed run pending | IN PROGRESS |
-| R-05 | `fee_capture.py`, `test_fee_capture.py` | Unit and live tests | PASS |
-| R-06 | `cycle_cost.py`, [VALIDATION.md](../../VALIDATION.md) | Live V0.7 run | PASS |
-| R-07 | Application and scripts | Safety scan | PASS |
-| R-08 | Environment key loading, `.gitignore` | Staged secret scan | PASS |
-| R-09 | RPC and Graph status handling | Explicit `GRAPH_KEY_MISSING` | PASS |
-| R-10 | Charter and stakeholder register | Governance established | PASS |
-| R-11 | [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md) | M11 locked | PASS |
+| Requirement | Implementation | Test / method | Evidence | Acceptance |
+|---|---|---|---|---|
+| REQ-001 | `src/treasure_hunter/cli.py` | `scripts/live_test.py` | Base chain ID 8453 live run | PASS |
+| REQ-002 | `src/treasure_hunter/base_rpc.py`, `src/treasure_hunter/cli.py` | Endpoint error aggregation | Explicit RPC unavailable errors; stale gate incomplete | PARTIAL |
+| REQ-003 | `src/treasure_hunter/base_rpc.py`, `src/treasure_hunter/uniswap_v3.py`, `src/treasure_hunter/report.py` | Report/block inspection | Snapshot/window blocks stored; observation timestamp incomplete | PARTIAL |
+| REQ-004 | `src/treasure_hunter/validation.py`, `src/treasure_hunter/tvl_proof.py` | `tests/test_validation.py`; historical proof | Exact-block architecture; local key run is M10 | PASS BASELINE / M10 OPEN |
+| REQ-005 | `src/treasure_hunter/uniswap_v3.py`, `src/treasure_hunter/tvl_proof.py` | V0.5.3 same-block proof | Indexed token-quantity difference identified | PASS |
+| REQ-006 | `src/treasure_hunter/uniswap_v3.py`, `src/treasure_hunter/fee_capture.py` | `tests/test_math.py` | Pool proxy explicitly separated from position capture | PASS |
+| REQ-007 | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | `feeGrowthInside` unit/live evidence | PASS |
+| REQ-008 | `src/treasure_hunter/fee_capture.py` | `tests/test_fee_capture.py` | LiquidityAmounts and $1,000 simulation | PASS |
+| REQ-009 | `src/treasure_hunter/cycle_cost.py` | Live integration run | Balanced and USDC round-trip costs produced | PASS |
+| REQ-010 | `src/treasure_hunter/cycle_cost.py` | Live integration run | Break-even values produced | PASS |
+| REQ-011 | — | — | [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md) | LOCKED |
+| REQ-012 | Environment loading and `.gitignore` | Staged secret review | No credential values found | PASS |
+| REQ-013 | Application and scripts | Read-only code scan | No wallet/signing/submission path | PASS |
+| REQ-014 | Charter, `AGENTS.md`, application | Governance and code scan | Leonardo-only capital authority | PASS |
+
+Detailed current evidence remains in [VALIDATION.md](../../VALIDATION.md).
