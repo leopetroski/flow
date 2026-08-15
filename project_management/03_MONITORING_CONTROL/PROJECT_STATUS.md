@@ -3,18 +3,19 @@
 | Field | Current state |
 |---|---|
 | Version | V0.7 migrated engineering baseline |
-| Active milestone | M10 — Local Base ↔ Graph Validation |
-| Blocker | `GRAPH_API_KEY` is unavailable in the local Codex environment |
+| Active milestone | None — M10 complete; M11 locked |
+| M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
+| Blocker | M11 requires separate Money Bag review and Leonardo approval |
 | Engineering | Base live tests, math tests, fee capture, cycle cost, migration, and Git baseline passed |
 | Financial limitation | Impermanent Loss is not implemented |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
-| Overall | V0.7 baseline GREEN; M10 AMBER / IN PROGRESS |
+| Overall | V0.7 baseline GREEN; M10 COMPLETE with retained TVL/index warning |
 
 ## Next action
 
-Leonardo supplies `GRAPH_API_KEY` through the environment and authorizes the
-read-only validation run. Record exact blocks and differences in the validation
-register. No result may be fabricated or promoted to PASS.
+No engineering milestone is active. M10 closed after Leonardo's explicit review
+of Base block `50002051`, Graph head `50002111`, and the unchanged validation
+limits. M11 remains locked pending its separate review and approval gates.
 
 ## Authorization boundary
 

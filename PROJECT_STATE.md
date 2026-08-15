@@ -5,8 +5,9 @@
 | Field | State |
 |---|---|
 | Version | V0.7 migrated engineering baseline |
-| Active milestone | M10 — Local Base ↔ Graph Validation |
-| Blocker | `GRAPH_API_KEY` unavailable in the local Codex environment |
+| Active milestone | None — M10 complete; M11 locked |
+| M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
+| Blocker | M11 requires separate Money Bag review and Leonardo approval |
 | Next milestone | M11 — Impermanent Loss Engine, LOCKED |
 | Financial limitation | Impermanent Loss not implemented |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
@@ -55,5 +56,12 @@ V0.8 has not started. Formal project history and controls are under
 - Live WETH/USDC scanning succeeded and produced reports.
 - Live fee capture succeeded.
 - Live full-cycle cost succeeded.
-- The latest requested Base ↔ The Graph run did not execute because
-  `GRAPH_API_KEY` was absent from the process environment.
+- Local Base ↔ The Graph validation succeeded technically for the selected
+  WETH/USDC 0.01% pool observation at Base block `50002051`.
+- The Graph indexed head was `50002111`, 60 blocks ahead; the exact-block pool
+  observation was available and no indexing error was reported.
+- Exact-block differences were volume `1.5192%`, price `0.0236%`, and TVL
+  `3.3437%`.
+- M10 technical result is `PASS_WITH_TVL_INDEX_WARNING`; Leonardo's closure
+  review recorded M10 as complete. The TVL warning remains explicit, on-chain
+  balances remain authoritative, and M11 remains locked.

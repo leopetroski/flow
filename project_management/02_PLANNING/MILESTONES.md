@@ -11,7 +11,7 @@
 | M7 | Full Cycle Cost + Break-even | COMPLETE | V0.7 scenarios validated |
 | M8 | Colab → Python Engineering Migration | COMPLETE | Structured application accepted |
 | M9 | Git + Automated Test Structure | COMPLETE | Baseline commit and tests accepted |
-| M10 | Local Base ↔ Graph Validation | IN PROGRESS | Environment-keyed exact-block evidence accepted |
+| M10 | Local Base ↔ Graph Validation | COMPLETE | Exact-block evidence accepted with known TVL/index warning retained |
 | M11 | Impermanent Loss Engine | LOCKED | M10 complete; clean `main`; docs updated; Money Bag review; Leonardo approval |
 | M12 | Net Opportunity Engine | LOCKED | Prior milestone accepted and separately approved |
 | M13 | Historical Backtesting | LOCKED | Prior milestone accepted and separately approved |

@@ -4,7 +4,7 @@
 |---|---|---|
 | 1.1 | Project management: charter, plan, stakeholders, risk, change, monitoring, acceptance | ACTIVE CONTROL |
 | 1.2 | Data & Sensor: Base RPC, V3 state, swap events, metrics, data health | M1–M3 COMPLETE |
-| 1.3 | Validation: math tests, The Graph, exact-block comparison, TVL Proof, history | M4–M5 COMPLETE; M10 IN PROGRESS |
+| 1.3 | Validation: math tests, The Graph, exact-block comparison, TVL Proof, history | M4–M5 and M10 COMPLETE |
 | 1.4 | Economic Engine: fee capture, active liquidity, range economics, cycle cost, break-even | M6–M7 COMPLETE |
 | 1.4.6 | Impermanent Loss | M11 LOCKED |
 | 1.4.7 | Net Opportunity | M12 LOCKED |

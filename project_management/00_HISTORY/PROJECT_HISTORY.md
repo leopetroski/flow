@@ -20,7 +20,7 @@ because they are validation evidence, not blemishes to erase.
 | V0.6 | Historical $1,000 Fee Capture Simulator | Pool fee activity was not position fee capture | Added initialized ticks, liquidity math, `feeGrowthInside`, attributable fees, and marginal self-impact |
 | V0.7 | Full Cycle Cost + Break-even | Gross fees omitted entry/exit economics | Added swap quotes/friction, LP costs, empirical Base receipt costs, balanced and USDC round-trip scenarios, break-even |
 | Engineering migration | Colab replaced as primary engineering environment | Mechanical extraction initially omitted dataclass decorators, a constant, and a standard-library import | Added import/live checks and regression coverage; Python/Git baseline accepted in `9f91c82` |
-| Current | M10 Local Base ↔ Graph Validation | Local Codex process lacks `GRAPH_API_KEY` | Explicit `GRAPH_KEY_MISSING`; configuration blocker remains open and financial engine is not marked failed |
+| M10 closure | Local Base ↔ Graph Validation | Exact-block run retained a `3.3437%` indexed TVL difference | Technical result `PASS_WITH_TVL_INDEX_WARNING` accepted; M10 complete; on-chain balances remain authoritative |
 
 ## Current boundary
 
