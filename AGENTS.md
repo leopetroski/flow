@@ -1,0 +1,40 @@
+# Treasure Hunter Permanent Project Rules
+
+## Scope
+
+Treasure Hunter is a read-only Base and Uniswap V3 analysis application. The
+validated V0.7 financial behavior is the baseline and must remain unchanged
+unless a later milestone is explicitly approved.
+
+## Safety gates
+
+- Never connect a wallet.
+- Never read, request, store, or commit private keys or seed phrases.
+- Never sign, submit, simulate submission of, or execute transactions.
+- Never move capital or add capital-management functionality.
+- Load API keys only from environment variables.
+- Never store secrets in source files, configuration, notebooks, reports, or Git.
+- Raw Base RPC token balances remain the primary TVL source.
+- The Graph is an independent indexed validator and must not override raw
+  on-chain balances when TVL differs.
+- Preserve exact-block comparisons between primary and validation sensors.
+- Fail explicitly. Missing data, credentials, RPC connectivity, or indexed
+  validation must not silently become a passing state.
+
+## Change gates
+
+- Do not change validated financial formulas during structural work.
+- Preserve Base chain ID `8453` and WETH/USDC Uniswap V3 scope.
+- Preserve the $1,000 historical marginal-liquidity fee-capture model,
+  initialized tick boundaries, `feeGrowthInside`, self-impact check, full-cycle
+  cost, and break-even logic.
+- Run the mathematical and unit-test suite after relevant changes.
+- Review staged diffs and scan for secrets before every commit.
+- Keep generated reports, virtual environments, caches, and credentials out of Git.
+- Do not begin a new milestone without explicit Money Bag approval.
+- Impermanent Loss is not part of V0.7 and must not be implemented yet.
+
+## Required stopping behavior
+
+When an authorized milestone or documentation task is complete, stop. Do not
+continue into adjacent strategy features or financial logic.

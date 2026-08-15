@@ -1,0 +1,52 @@
+# Treasure Hunter Project State
+
+## Current version
+
+Validated baseline: **Treasure Hunter V0.7**
+
+The Colab prototype has been migrated into an installable, read-only Python
+project. V0.8 has not started.
+
+## Architecture
+
+- `src/treasure_hunter/base_rpc.py` — Base JSON-RPC access and block utilities.
+- `src/treasure_hunter/uniswap_v3.py` — pool discovery, state decoding, swap
+  decoding, TVL calculation, and screening metrics.
+- `src/treasure_hunter/sensor.py` — pool analysis, candidate construction, and
+  opportunity scoring.
+- `src/treasure_hunter/validation.py` — exact-block The Graph validation.
+- `src/treasure_hunter/tvl_proof.py` — raw/indexed TVL discrepancy proof.
+- `src/treasure_hunter/fee_capture.py` — exact historical $1,000
+  marginal-liquidity fee simulation.
+- `src/treasure_hunter/cycle_cost.py` — V0.7 full-cycle costs and break-even.
+- `src/treasure_hunter/report.py` — text and JSON report generation.
+- `src/treasure_hunter/cli.py` and `scripts/` — read-only entry points.
+- `config/` — public example configuration only.
+- `reports/` — ignored generated artifacts.
+- `tests/` — migrated self-tests and critical Uniswap math tests.
+- `notebooks/` — retained V0.5.3, V0.6, and V0.7 source notebooks.
+
+## Validated components
+
+- Base chain ID `8453` connectivity.
+- WETH/USDC Uniswap V3 scanning across configured fee tiers.
+- Raw Base RPC as the primary sensor and TVL authority.
+- The Graph integration as an independent exact-block indexed validator.
+- Graph TVL mismatches do not replace on-chain token-balance TVL.
+- Exact-block pool snapshots and comparison windows.
+- Initialized tick-boundary discovery across both historical snapshots.
+- Official Uniswap-style TickMath and LiquidityAmounts ports.
+- Exact `feeGrowthInside` historical fee capture for a $1,000 hypothetical position.
+- Marginal-liquidity share and self-impact proxy.
+- Quoter-based entry/exit friction, empirical Base receipt costs, V0.7 gas
+  fallbacks, full-cycle costs, and break-even calculations.
+- Read-only operation with no wallet, key, signing, or transaction path.
+
+## Latest observed live state
+
+- Base RPC connectivity succeeded on chain `8453`.
+- Live WETH/USDC scanning succeeded and produced reports.
+- Live fee capture succeeded.
+- Live full-cycle cost succeeded.
+- The latest requested Base ↔ The Graph run did not execute because
+  `GRAPH_API_KEY` was absent from the process environment.
