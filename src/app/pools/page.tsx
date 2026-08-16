@@ -1,0 +1,2 @@
+import {AppShell} from "@/components/layout/AppShell";import {PoolTable} from "@/components/pools/PoolTable";
+export default function Pools(){return <AppShell title="Liquidity Pools"><div className="content-page"><div className="page-intro"><div><span className="eyebrow">7 MANAGED POSITIONS</span><h2>Your liquidity fleet</h2><p>Monitor value, ranges, earnings, and portfolio risk in one place.</p></div><div className="read-only">◉ READ ONLY</div></div><PoolTable/></div></AppShell>}

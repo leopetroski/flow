@@ -4,3 +4,15 @@ __pycache__/
 *.egg-info/
 reports/*.json
 reports/*.txt
+node_modules/
+.next/
+.next-build/
+*.tsbuildinfo
+.env*
+!.env.example
+dev-server*.log
+
+# Licensed/CC0 source payloads are preserved locally; provenance and optimized
+# web-ready derivatives remain versioned.
+assets-src/external/**
+!assets-src/external/THIRD_PARTY_ASSETS.md
