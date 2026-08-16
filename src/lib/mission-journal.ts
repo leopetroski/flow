@@ -8,13 +8,17 @@ const STORAGE_KEY = "treasure-hunter-mission-journal-v1";
 
 export function useMissionJournal() {
   const [records, setRecords] = useState<MissionRecord[]>([exampleExpiredMission]);
+  const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored) {
       try { setRecords(JSON.parse(stored) as MissionRecord[]); } catch { /* retain safe demo record */ }
     }
+    setHydrated(true);
   }, []);
-  useEffect(() => { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }, [records]);
+  useEffect(() => {
+    if (hydrated) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }, [hydrated, records]);
   const saveRecord = useCallback((record: MissionRecord) => {
     setRecords((current) => [record, ...current.filter((item) => item.id !== record.id)]);
   }, []);

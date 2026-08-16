@@ -40,24 +40,61 @@ function useShadowedModel(url: string) {
   }, [scene]);
 }
 
-function CaptainShip({ expeditionActive, reducedMotion }: { expeditionActive: boolean; reducedMotion: boolean }) {
+const shipRoute = {
+  green: new THREE.Vector3(-3.05, .46, 2.35),
+  yellow: new THREE.Vector3(-.78, .46, 2.08),
+  red: new THREE.Vector3(2.62, .46, 2.18),
+} as const;
+
+function CaptainShip({ selected, expeditionActive, reducedMotion }: { selected: RiskLevel | null; expeditionActive: boolean; reducedMotion: boolean }) {
   const scene = useShadowedModel("/models/pirate-ship-realistic.glb");
   const ship = useRef<THREE.Group>(null);
+  const wake = useRef<THREE.Group>(null);
+  const wakeMaterial = useRef<THREE.MeshBasicMaterial>(null);
+  const idlePosition = useMemo(() => new THREE.Vector3(-2.7, .46, 2.75), []);
+  const targetPosition = useMemo(() => new THREE.Vector3(), []);
+  const islandPosition = useMemo(() => new THREE.Vector3(), []);
   useFrame((state) => {
     if (!ship.current) return;
-    const targetX = expeditionActive ? -.6 : -2.7;
-    const targetZ = expeditionActive ? 1.9 : 2.75;
-    const amount = reducedMotion ? 1 : .018;
-    ship.current.position.x = THREE.MathUtils.lerp(ship.current.position.x, targetX, amount);
-    ship.current.position.z = THREE.MathUtils.lerp(ship.current.position.z, targetZ, amount);
-    if (!reducedMotion) ship.current.rotation.z = Math.sin(state.clock.elapsedTime * 1.4) * .025;
+    const destination = selected && expeditionActive ? shipRoute[selected] : idlePosition;
+    targetPosition.copy(destination);
+    const previousX = ship.current.position.x;
+    const previousZ = ship.current.position.z;
+    const amount = reducedMotion ? 1 : expeditionActive ? .014 : .025;
+    ship.current.position.x = THREE.MathUtils.lerp(ship.current.position.x, targetPosition.x, amount);
+    ship.current.position.z = THREE.MathUtils.lerp(ship.current.position.z, targetPosition.z, amount);
+
+    const focusRisk = selected ?? "yellow";
+    islandPosition.set(islandMeta[focusRisk].x, 0, 0);
+    const desiredHeading = Math.atan2(islandPosition.x - ship.current.position.x, islandPosition.z - ship.current.position.z) - 3.385;
+    ship.current.rotation.y = reducedMotion ? desiredHeading : THREE.MathUtils.lerp(ship.current.rotation.y, desiredHeading, .035);
+
+    if (reducedMotion) {
+      ship.current.position.y = .46;
+      ship.current.rotation.x = 0;
+      ship.current.rotation.z = 0;
+    } else {
+      const time = state.clock.elapsedTime;
+      ship.current.position.y = .46 + Math.sin(time * 1.05) * .045 + Math.sin(time * .57) * .018;
+      ship.current.rotation.x = Math.sin(time * .82) * .012;
+      ship.current.rotation.z = Math.sin(time * 1.18) * .02;
+    }
+
+    const frameTravel = Math.hypot(ship.current.position.x - previousX, ship.current.position.z - previousZ);
+    const wakeStrength = reducedMotion ? 0 : THREE.MathUtils.clamp(frameTravel * 85, expeditionActive ? .18 : 0, .54);
+    if (wake.current) wake.current.scale.setScalar(.82 + wakeStrength * .7);
+    if (wakeMaterial.current) wakeMaterial.current.opacity = wakeStrength;
   });
-  return <Float speed={reducedMotion ? 0 : 1.5} floatIntensity={reducedMotion ? 0 : .08} rotationIntensity={reducedMotion ? 0 : .06}>
-    <group ref={ship} position={[-2.7, .46, 2.75]} rotation={[0, -1.02, 0]} scale={.82}>
+  return <group ref={ship} position={[-2.7, .46, 2.75]} rotation={[0, -1.02, 0]} scale={.82}>
       <primitive object={scene} />
       <pointLight position={[.45, .2, 0]} color="#ffca52" intensity={1.3} distance={2} />
-    </group>
-  </Float>;
+      <group ref={wake} position={[0, -.48, 1.18]} rotation={[-Math.PI / 2, 0, 0]}>
+        <mesh position={[0, 0, 0]} scale={[1.5, 2.6, 1]}>
+          <ringGeometry args={[.28, .48, 28, 1, .2, 2.74]} />
+          <meshBasicMaterial ref={wakeMaterial} color="#d8fbff" transparent opacity={0} depthWrite={false} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
+    </group>;
 }
 
 function Island({ risk, selected, onSelect, onHover, reducedMotion }: { risk: RiskLevel; selected: boolean; onSelect: (risk: RiskLevel) => void; onHover: (risk: RiskLevel | null) => void; reducedMotion: boolean }) {
@@ -142,7 +179,7 @@ export function IslandWorld({ selected, onSelect, onHover, expeditionActive, red
     <Cloud position={[3.9, 4.6, -7]} speed={reducedMotion ? 0 : .08} opacity={.58} segments={12} />
     {selected === "red" && <Cloud position={[4.2, 3.2, -2.2]} speed={reducedMotion ? 0 : .22} opacity={.42} segments={16} color="#526875" />}
     <OceanDetails reducedMotion={reducedMotion} />
-    <CaptainShip expeditionActive={expeditionActive} reducedMotion={reducedMotion} />
+    <CaptainShip selected={selected} expeditionActive={expeditionActive} reducedMotion={reducedMotion} />
     {(["green", "yellow", "red"] as RiskLevel[]).map((risk) => <Island key={risk} risk={risk} selected={selected === risk} onSelect={onSelect} onHover={onHover} reducedMotion={reducedMotion} />)}
     <CameraRig selected={selected} expeditionActive={expeditionActive} reducedMotion={reducedMotion} />
     <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3.2} maxPolarAngle={Math.PI / 2.18} />

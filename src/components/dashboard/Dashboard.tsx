@@ -57,7 +57,7 @@ export function Dashboard() {
 
     <section className="world-card">
       <div className="scene">
-        <World selected={selected} onSelect={selectIsland} onHover={setHovered} expeditionActive={missionStage === "approaching"} reducedMotion={Boolean(reducedMotion)} />
+        <World selected={selected} onSelect={selectIsland} onHover={setHovered} expeditionActive={missionStage !== "detected"} reducedMotion={Boolean(reducedMotion)} />
         <div className="scene-title"><span>THE BASE ARCHIPELAGO</span><b>Captain&apos;s chart · Read-only expedition</b></div>
 
         {missionStage === "detected" && <motion.button className="treasure-signal golden-signal" onClick={() => openMission("yellow")}
