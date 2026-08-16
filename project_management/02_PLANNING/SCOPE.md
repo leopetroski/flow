@@ -15,12 +15,17 @@
 - Preserve the accepted M11 fee-free Impermanent Loss engine.
 - Preserve the accepted M12 Net Opportunity aggregation.
 - Preserve the accepted M13 historical replay evidence and controls.
+- Implement M14 deterministic relative assessment, absolute quality,
+  fail-closed decision support, scenario separation, and analytical theses.
+- Implement M15 supplied-snapshot-only deterministic traffic-light analytical
+  mapping under the frozen no-margin, no-live-sensing policy.
+- Deliver M16 supplied M15 snapshots through the existing web application with
+  deterministic presentation models and bounded local-current-user notification history.
 - Maintain tests, safety controls, reports, and project records.
 
 ## Locked until milestone approval
 
-- Absolute Opportunity Quality and all M14–M18 capabilities until separately authorized.
-- Dashboard, notifications, and Position Guardian.
+- M17 Position Guardian and M18 acceptance until separately authorized.
 
 ## Product exclusions
 

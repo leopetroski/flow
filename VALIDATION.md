@@ -1,4 +1,4 @@
-# Treasure Hunter V0.7 Baseline and M13 Validation Status
+# Treasure Hunter V0.7 Baseline and M16 Validation Status
 
 ## Acceptance status
 
@@ -24,16 +24,87 @@
 | M12 Net Opportunity engine | COMPLETE — TECHNICAL RESULT PASS; PM ACCEPTED |
 | M12 component reconciliation and sign protection | PASS |
 | M13 Historical Backtesting | COMPLETE / ACCEPTED |
-| M14 | AWAITING OWNER AUTHORIZATION; IMPLEMENTATION LOCKED |
+| M14 Absolute Opportunity Quality | COMPLETE / ACCEPTED |
+| M15 Production Traffic-Light Mapper | COMPLETE / ACCEPTED |
+| M16 Dashboard + Notifications | COMPLETE AND PM ACCEPTED |
+| M17 | LOCKED |
 | Capital signal | NOT READY FOR CAPITAL ACTION |
 | Current strategy economics | NOT VALIDATED FOR CAPITAL DEPLOYMENT |
 
 ## Latest automated tests
 
-Forty-three unit tests passed: all 29 prior tests and 14 M13 tests. The M13
+Seventy unit tests passed: all 56 prior tests and 14 M15 tests. The M13
 tests cover deterministic configuration and scheduling, T0-only range
 selection, explicit invalid observations, fixed-capital non-compounding
 aggregation, scenario separation, M12 regression, and aggregate reconciliation.
+M14 tests cover absolute qualification, relative-rank isolation, fail-closed
+behavior, both scenarios, deterministic output, explanations, and absence of
+capital or transaction APIs.
+M15 tests cover the frozen GREEN/YELLOW/RED taxonomy, typed freshness,
+degraded evidence, scenario independence, determinism, immutable M14 economics,
+accepted baseline hashes, and absence of capital or transaction APIs.
+Fourteen additional M16 TypeScript tests passed for supplied-snapshot adapters,
+scenario separation, unsafe-GREEN rejection, meaningful-change triggers,
+deduplication, 100-record retention, historical/current separation,
+determinism, disclaimers, and absence of external/capital fields. The Python
+analytical regression remains 70/70 PASS.
+
+## M16 technical validation
+
+**M16 STATUS: COMPLETE AND PM ACCEPTED**
+
+M16 consumes fixed supplied M15 snapshots and adapts them without recalculating
+economics or traffic-light state. The existing Treasure Hunter frontend shows
+independent Balanced Inventory and USDC Round Trip delivery cards with reasons,
+freshness, evidence, reconciliation, lineage, limitations, and immutable
+capital disclaimers.
+
+Notifications are in-app/local for the current local user only. Deterministic
+identity suppresses identical reloads and deduplicates meaningful state,
+reason, or evidence changes. Historical notifications are never current state;
+retention is capped at 100 records. No RPC, Graph, websocket, external delivery,
+monitoring loop, autonomous refresh, wallet, transaction, or capital path was
+added. Validation evidence is `reports/m16_delivery_validation.json`, SHA-256
+`611B0F8137ABCF61577DE0133F0999195DDD614B70780CA1D1DB9707B487E28C`.
+
+## M15 technical validation
+
+**M15 STATUS: COMPLETE / ACCEPTED**
+
+M15 consumes supplied M14 scenario decisions and explicit operational evidence
+only. It performs no RPC, Graph, websocket, monitoring, or refresh activity and
+adds no required-margin threshold. GREEN requires M14 qualification plus every
+supplied gate passing and `FRESH` evidence. Operational uncertainty/degradation
+maps to YELLOW. Adequately evidenced M14 economic rejection maps to RED.
+
+Balanced Inventory and USDC Round Trip remain independent. Every result exposes
+the M14 authority, reasons, operational gates, freshness, evidence quality,
+reconciliation, lineage, limitations, and capital disclaimer. Validation
+evidence is generated at `reports/traffic_light_m15_validation.json`; its
+SHA-256 is
+`5C267FA9BB5B53F55CEEFD4F3655CC30911EC2A2AF2BCCF0525D3DAA88328953`.
+Leonardo formally accepted M15 on 2026-08-16. GREEN remains analytical only and
+cannot authorize capital action.
+
+## M14 technical validation
+
+**M14 STATUS: COMPLETE / ACCEPTED**
+
+M14 consumes accepted M12 results without changing their formulas. Relative
+rank uses M12 net opportunity only for ordering; absolute quality separately
+requires a reconciled `NET_POSITIVE` result, adequate evidence, and acceptable
+data quality. Neutral or negative economics do not qualify. Missing or degraded
+evidence returns `INSUFFICIENT_EVIDENCE`, and an all-fail set returns
+`NO_OPPORTUNITY_QUALIFIES`.
+
+No new numeric threshold was introduced. M13 results were not searched or
+optimized. Balanced Inventory and USDC Round Trip remain separate decisions.
+Validation evidence is generated at
+`reports/absolute_quality_m14_validation.json`. The layer is deterministic,
+analytical, read-only, and cannot authorize capital action.
+Leonardo formally accepted M14 on 2026-08-16. The preserved validation report
+SHA-256 is
+`10F2C5A517C4028DEA2A06EC9B040D0F8C13BDB8EA60C728E63093481906E08F`.
 
 ## M13 technical validation
 
@@ -159,7 +230,7 @@ Leonardo's M10 closure review accepted this technical result. This milestone
 closure is not overall MVP acceptance, residual-risk acceptance, capital
 readiness, or automatic authorization of later milestones. M11 was subsequently
 authorized and accepted separately. M12 is complete and PM accepted. M13 has a
-technical PASS and formal owner acceptance; M14 awaits separate authorization
-and remains locked for implementation.
+technical PASS and formal owner acceptance. M14 through M16 are complete and
+PM accepted. M17 remains locked.
 
 **Current project signal: NOT READY FOR CAPITAL ACTION.**

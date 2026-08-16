@@ -63,9 +63,10 @@ or be mistaken for stable fixtures.
 ## Milestone changes require approval
 
 **Decision:** M11 Impermanent Loss was formally accepted after technical
-closure. M12 Net Opportunity was formally accepted, then M13 Historical
-Backtesting was explicitly authorized. M14 and later milestones remain locked
-pending separate approval.
+closure. M12 Net Opportunity and M13 Historical Backtesting were formally
+accepted. M14 Absolute Opportunity Quality, M15 Production Traffic-Light
+Analytical Mapper, and M16 Dashboard + Notifications were separately authorized
+and owner accepted. M17 and later milestones remain locked pending separate approval.
 
 **Reason:** New financial logic requires a separate scope, review, validation,
 and commit history.
@@ -138,3 +139,16 @@ future probability.
 
 **Reason:** Reproducible lineage and honest denominators are required before
 historical evidence can inform later quality work.
+
+## M14 absolute qualification policy
+
+**Decision:** Rank candidates within each accepted M12 scenario by net
+opportunity, but qualify them independently. Absolute qualification requires an
+accepted, reconciled M12 `NET_POSITIVE` result plus adequate evidence and
+acceptable data quality. Neutral/negative economics do not qualify; missing or
+degraded evidence fails closed. Balanced Inventory and USDC Round Trip remain
+separate.
+
+**Reason:** Relative rank can identify the least-negative candidate. Reusing
+accepted M12 states avoids mining M13 for a favorable threshold while making
+`NO_OPPORTUNITY_QUALIFIES` and `INSUFFICIENT_EVIDENCE` explicit outcomes.

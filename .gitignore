@@ -7,6 +7,7 @@ reports/*.txt
 node_modules/
 .next/
 .next-build/
+.next-*/
 *.tsbuildinfo
 .env*
 !.env.example

@@ -14,6 +14,9 @@
 | V0.8 / M11 | Fee-free concentrated-liquidity Impermanent Loss | Technical PASS and PM accepted; documented residual risks accepted/monitored |
 | V0.9 / M12 | Analytical Net Opportunity aggregation | Technical PASS and PM accepted; no prediction or capital signal |
 | V0.10 / M13 | T0-locked historical replay | Technical PASS and PM accepted; current strategy not validated for capital deployment |
+| V0.11 / M14 | Absolute Opportunity Quality + Decision Engine | Technical PASS and PM accepted; deterministic evidence hash preserved; no capital signal |
+| V0.12 / M15 | Supplied-snapshot Production Traffic-Light Analytical Mapper | Technical PASS and PM accepted; no live sensing, margin, or capital signal |
+| V0.13 / M16 | Existing-app dashboard delivery + local analytical notifications | Technical PASS and PM accepted on 2026-08-16; supplied snapshots only, 100-record local retention |
 | Python baseline | Structured application, tests, reports, Git | Migration accepted in commit `9f91c82` |
 | Governance baseline | Engineering communication and lightweight PM controls | Commits `ead0e45`, `d730d26` |
 

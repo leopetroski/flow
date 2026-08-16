@@ -1,8 +1,8 @@
 # Treasure Hunter
 
 Treasure Hunter is the read-only Python migration of the validated V0.7 Colab
-prototype, the accepted M11 and M12 economic engines, and the M13 historical
-replay technical candidate. Raw Base RPC data is the primary sensor. The
+prototype, the accepted M11–M15 analytical stack, and the M13 historical
+evidence. Raw Base RPC data is the primary sensor. The
 Graph is an independent exact-block check and never replaces the on-chain
 token-balance TVL result.
 
@@ -10,6 +10,11 @@ The application never connects a wallet, reads a private key, signs a
 transaction, moves capital, or executes a transaction. Historical replay is
 analytical only, does not predict future profitability, and is not ready for
 capital action.
+
+M14 separates relative rank from absolute quality. M15 maps supplied snapshots
+to frozen GREEN/YELLOW/RED analytical states without live sensing or a new
+margin threshold. `GREEN != CAPITAL AUTHORIZATION`; the capital signal remains
+not ready for capital action.
 
 ## Setup
 

@@ -13,10 +13,10 @@
 | R-009 | Historical backtest overfitting | Medium | High | Pre-registered non-overlapping schedule, fixed parameters, no optimization, later out-of-sample review | Leonardo | ACTIVE CONTROL |
 | R-010 | Automation exceeds authorized role | Low | Critical | Human decision gate; no wallet or transaction execution | Leonardo | CONTROLLED |
 | R-011 | Valuation currency departs from unit value | Low | High | M11 names the valuation currency and explicitly treats USDC as USD at par; no capital signal | Leonardo | ACCEPTED / MONITORED |
-| R-012 | Observed M12 result is mistaken for future profitability or an entry signal | High | Critical | Analytical-only labels; no prediction, duration, traffic light, or recommendation; M14+ locked | Leonardo | ACTIVE |
+| R-012 | Observed M12 result is mistaken for future profitability or an entry signal | High | Critical | M14 absolute/fail-closed assessment; no prediction, production traffic light, recommendation, or capital signal; M15+ locked | Leonardo | ACTIVE |
 | R-013 | USDC-round-trip incremental comparator is mistaken for absolute P&L versus holding 100% USDC | Medium | High | Baseline documented in code, reports, decisions, and validation; directional WETH P&L excluded | Leonardo | ACTIVE |
 | R-014 | Look-ahead or parameter mining biases historical results | Medium | Critical | T0-only decision schema, start-block-only bitmap reads, configuration fingerprint, automated tests | Leonardo | ACTIVE CONTROL |
-| R-015 | Historical positive-window share is mistaken for future probability or capital readiness | High | Critical | Analytical labels, constant-capital series, no signal/recommendation, M14+ locked | Leonardo | ACTIVE |
+| R-015 | Historical positive-window share is mistaken for future probability or capital readiness | High | Critical | M14 prohibits threshold mining and probability inference; no signal/recommendation; M15+ locked | Leonardo | ACTIVE |
 
 All 15 risks remain tracked. Highest priority: R-001, R-003, R-006, R-010,
 R-012, R-014, and R-015.

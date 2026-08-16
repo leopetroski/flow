@@ -12,6 +12,7 @@ import { MissionPanel } from "@/components/missions/MissionPanel";
 import { useMissionJournal } from "@/lib/mission-journal";
 import { MissionStage } from "@/types/mission";
 import { goldenCoveMission, stormReefMission } from "@/lib/mock-data/missions";
+import { AnalyticalDeliveryPanel } from "@/components/delivery/AnalyticalDeliveryPanel";
 
 const World = dynamic(() => import("@/components/islands/IslandWorld").then((module) => module.IslandWorld), {
   ssr: false,
@@ -42,6 +43,7 @@ export function Dashboard() {
   const openMission = (risk: "yellow" | "red") => { setSelected(risk); setMissionStage("approaching"); };
 
   return <div className="dashboard">
+    <AnalyticalDeliveryPanel />
     <section className="risk-cards">
       {(["green", "yellow", "red"] as RiskLevel[]).map((risk, index) => <motion.button
         initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .08 }}

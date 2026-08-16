@@ -4,29 +4,33 @@
 
 | Field | State |
 |---|---|
-| Version | V0.10 M13 technical candidate; V0.7 accepted baseline |
-| Active milestone | None — M14 awaiting owner authorization |
+| Version | V0.14 M16 accepted baseline; V0.7 accepted baseline |
+| Active milestone | NONE (M16 complete and PM accepted; M17 remains locked) |
 | M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
 | M11 status | COMPLETE AND PM ACCEPTED |
 | M12 status | COMPLETE AND PM ACCEPTED |
 | M13 status | COMPLETE / ACCEPTED |
-| Blocker | M14 requires separate Leonardo authorization before implementation |
-| Next milestone | M14 — Absolute Opportunity Quality, AWAITING OWNER AUTHORIZATION |
+| M14 status | COMPLETE / ACCEPTED |
+| M15 status | COMPLETE / ACCEPTED |
+| M16 status | COMPLETE AND PM ACCEPTED |
+| Blocker | M17 remains locked pending separate owner authorization |
+| Next milestone | NONE authorized; M17 remains locked |
 | Financial limitation | Observed net economics do not predict opportunity duration or future performance |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
 | Economic conclusion | **CURRENT STRATEGY NOT VALIDATED FOR CAPITAL DEPLOYMENT** |
-| Front-end stream | FE-1 Caribbean Realism Golden Cove — IN PROGRESS |
+| Front-end stream | FE-3 Treasure, Ruins and Mission Atmosphere — SPECIFICATION ONLY / IMPLEMENTATION LOCKED |
 | Front-end baseline | Functional prototype retained; stylized visual direction superseded |
-| Front-end next gate | Leonardo visual acceptance of Golden Cove before world expansion |
+| Front-end next gate | Leonardo Product Owner review of FE-3; FE-4–FE-5 remain locked |
 
-V0.10 work is limited to the authorized M13 technical candidate. Formal project
+V0.11 records the accepted M14 technical baseline. Formal project
 history and controls are under
 [`project_management/`](project_management/).
 
 The front-end is governed as a separate visual/product stream by
 [`FRONTEND_PROJECT_MANAGEMENT_PLAN.md`](project_management/02_PLANNING/FRONTEND_PROJECT_MANAGEMENT_PLAN.md).
-It may progress without changing the M13 analytical boundary. FE-1 is active;
-FE-2 and later remain gated by front-end acceptance and asset availability.
+It may progress without changing the analytical boundary. FE-1 is complete and
+accepted; FE-2 is complete and accepted. FE-3 is implemented and technically
+validated pending Product Owner review. FE-4–FE-5 remain locked.
 
 ## Architecture
 
@@ -46,6 +50,13 @@ FE-2 and later remain gated by front-end acceptance and asset availability.
   two-scenario aggregation of fees, cycle cost, and IL loss.
 - `src/treasure_hunter/historical_backtest.py` — T0-locked exact-block replay,
   explicit invalid handling, reproducibility metadata, and aggregates.
+- `src/treasure_hunter/absolute_quality.py` — scenario-separated relative rank,
+  absolute qualification, fail-closed decisions, and deterministic theses.
+- `src/treasure_hunter/traffic_light.py` — supplied-snapshot-only deterministic
+  GREEN/YELLOW/RED analytical mapping with operational fail-closed gates.
+- `src/lib/m16-delivery.ts` and `src/lib/m16-store.ts` — typed supplied-snapshot
+  frontend adapter, deterministic notification identity/lifecycle, and bounded
+  local-current-user storage.
 - `src/treasure_hunter/report.py` — text and JSON report generation.
 - `src/treasure_hunter/cli.py` and `scripts/` — read-only entry points.
 - `config/` — public example configuration only.
@@ -97,8 +108,8 @@ FE-2 and later remain gated by front-end acceptance and asset availability.
 - The same M11 window produced M12 balanced-inventory net opportunity of
   `-$0.018298` (`-0.00182984%`) and USDC-round-trip net opportunity of
   `-$0.171378` (`-0.01713783%`); both states were `NET_NEGATIVE`.
-- M12 and M13 are complete and PM accepted. M14 awaits separate owner
-  authorization, and the project remains not ready for capital action.
+- M12 through M16 are complete and PM accepted. M17 remains locked;
+  the project remains not ready for capital action.
 - M13 accounted for all 100 pre-registered windows. The final analytical view
   contains 95 valid outcomes and 5 explicit methodological invalids. Nine
   original Batch 007 transport failures remain immutable and were recovered as
