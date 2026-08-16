@@ -62,7 +62,7 @@ export function MissionPanel({ mission, stage, setStage, onRecord }: { mission: 
   }
 
   return <section className={`mission-flow-card evidence-card ${biomeClass}`}>
-    <span className="eyebrow">MISSION {mission.id} · READ-ONLY</span><h3>{mission.pair} investigation</h3>
+    <span className="eyebrow discovery-label" role="status">EVIDENCE DISCOVERED</span><span className="mission-id">MISSION {mission.id} · READ-ONLY</span><h3>{mission.pair} investigation</h3>
     <p>{mission.opening} Review the evidence before choosing an analytical stance.</p>
     <nav className="evidence-tabs" aria-label="Evidence categories">{mission.evidenceSnapshot.sections.map((section) => <button className={section.id === activeSection.id ? "active" : ""} onClick={() => setEvidenceTab(section.id)} key={section.id}>{section.title}</button>)}</nav>
     <div className="evidence-metrics">{activeSection.metrics.map((metric) => <div key={metric.label}><small>{metric.label}</small><b>{metric.value}</b>{metric.context && <span>{metric.context}</span>}</div>)}</div>

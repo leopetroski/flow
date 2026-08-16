@@ -56,6 +56,16 @@ Primary visual references: every file under `images/`.
 No visual approval authorizes a new analytical milestone. No analytical result
 automatically authorizes a visual claim, recommendation or capital action.
 
+### M16 delivery responsibility split
+
+M16 owns typed M14/M15 delivery contracts, deterministic presentation models,
+notification identity/lifecycle, bounded local retention, lineage, auditability,
+and delivery validation. The FE stream continues to own the island world,
+Golden Cove, Storm Reef, mission UX, animations, responsive visual design,
+narrative presentation, and Captain's Journal. There is one Treasure Hunter
+frontend; UI components must not recreate authoritative economics or
+traffic-light rules.
+
 ## 5. Front-end lifecycle
 
 Every phase follows this controlled workflow:
@@ -254,7 +264,9 @@ summarize it but may not rewrite it as if it never occurred.
 
 ## 12. Current authorization
 
-FE-0 was accepted by Leonardo on 2026-08-16. FE-1 Caribbean Realism Golden Cove
-is the active visual phase. FE-2 and later are planned but require their
-preceding gate and the necessary licensed assets. This front-end authorization
-does not unlock M14 or any capital feature.
+FE-0, FE-1 and FE-2 were accepted by Leonardo on 2026-08-16. Leonardo authorized
+FE-3 Treasure, Ruins and Mission Atmosphere with asset-budget, reveal-restraint
+and interaction-first guardrails. The bounded FE-3 candidate is implemented and
+technically validated pending Product Owner review. FE-4 and FE-5 remain locked.
+This work does not unlock any financial, monitoring, wallet, transaction,
+gameplay/economic, or capital feature.
