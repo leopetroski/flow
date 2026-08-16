@@ -13,9 +13,9 @@
 | M9 | Git + Automated Test Structure | COMPLETE | Baseline commit and tests accepted |
 | M10 | Local Base ↔ Graph Validation | COMPLETE | Exact-block evidence accepted with known TVL/index warning retained |
 | M11 | Impermanent Loss Engine | COMPLETE | Technical result PASS; Leonardo PM acceptance recorded |
-| M12 | Net Opportunity Engine | COMPLETE | Technical result PASS; PM acceptance not recorded |
-| M13 | Historical Backtesting | LOCKED | Prior milestone accepted and separately approved |
-| M14 | Absolute Opportunity Quality + Decision Engine | LOCKED | Prior milestone accepted and separately approved |
+| M12 | Net Opportunity Engine | COMPLETE | Technical result PASS; Leonardo PM acceptance recorded |
+| M13 | Historical Backtesting | COMPLETE / ACCEPTED | 100-ID T0-only replay, recovery audit, final validation, owner acceptance |
+| M14 | Absolute Opportunity Quality + Decision Engine | AWAITING OWNER AUTHORIZATION | M13 accepted; clean-branch, checkpoint, and explicit authorization gates remain |
 | M15 | GREEN / YELLOW / RED Production Logic | LOCKED | Required economics and risk evidence accepted |
 | M16 | Dashboard + Notifications | LOCKED | Production logic accepted and delivery approved |
 | M17 | Position Guardian | LOCKED | Monitoring scope and safety accepted |

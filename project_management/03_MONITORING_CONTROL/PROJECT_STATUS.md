@@ -2,23 +2,25 @@
 
 | Field | Current state |
 |---|---|
-| Version | V0.9 M12 technical closure; V0.7 accepted baseline |
-| Active milestone | None — M12 technically complete; M13 locked |
+| Version | V0.10 M13 technical candidate; V0.7 accepted baseline |
+| Active milestone | None — M14 awaiting owner authorization |
 | M10 status | COMPLETE — technical result `PASS_WITH_TVL_INDEX_WARNING` |
 | M11 status | COMPLETE AND PM ACCEPTED |
-| M12 status | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
-| Blocker | M13 requires M12 acceptance and separate Leonardo approval |
-| Engineering | Prior 17 tests and 12 M12 tests passed; analytical report reconciled |
-| Financial limitation | Observed net result is not a forecast, quality score, or entry signal |
+| M12 status | COMPLETE AND PM ACCEPTED |
+| M13 status | COMPLETE / ACCEPTED |
+| Blocker | M14 requires separate Leonardo authorization before implementation |
+| Engineering | 100 planned IDs reconciled; 95 valid, 5 methodological invalid; 43 tests PASS |
+| Financial limitation | Historical results are not forecasts, probabilities, quality scores, or entry signals |
 | Project signal | **NOT READY FOR CAPITAL ACTION** |
-| Overall | M11 accepted; M12 technically complete; PM acceptance and capital signal blocked |
+| Economic conclusion | **CURRENT STRATEGY NOT VALIDATED FOR CAPITAL DEPLOYMENT** |
+| Overall | M13 accepted; M14 awaiting authorization; capital signal blocked |
 
 ## Next action
 
-M12 technical closure records 12 new passing tests, the component-boundary
-review, and the same-window historical analytical example. Leonardo alone may
-accept M12.
+Present the M14 decision gate to Leonardo. Do not implement M14 without explicit
+authorization.
 
 ## Authorization boundary
 
-M13–M18 remain locked. See [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).
+M14 awaits owner authorization and remains implementation-locked. M15–M18
+remain locked. See [NEXT_MILESTONE.md](../../NEXT_MILESTONE.md).

@@ -1,23 +1,23 @@
 # Current Milestone
 
-## M12 — V0.9 Net Opportunity Engine
+## M14 — Absolute Opportunity Quality + Decision Engine
 
-**STATUS: COMPLETE — TECHNICAL RESULT PASS.**
+**STATUS: AWAITING OWNER AUTHORIZATION — IMPLEMENTATION LOCKED.**
 
-Leonardo formally accepted M11 and its documented residual risks before
-authorizing M12. M12 implementation and technical evidence are complete.
-Leonardo PM acceptance is not recorded.
+Leonardo formally accepted M13 on 2026-08-16. That acceptance validates the
+historical-testing process and evidence; it does not validate the current
+strategy for capital deployment. M14 has not been authorized.
 
 ## Next milestone gate
 
-M13 — Historical Backtesting is **LOCKED**. Its unlock conditions include:
+M14 entry-gate state:
 
-- M12 formally accepted.
-- Current `main` branch clean.
-- M12 validation documentation reviewed.
-- Money Bag checkpoint reviewed.
-- Leonardo approval recorded.
+- M13 formally accepted — **PASS**.
+- M13 validation documentation reviewed — **PASS**.
+- Current `main` branch clean — **NOT MET**.
+- Money Bag checkpoint reviewed — **AWAITING REVIEW**.
+- Leonardo M14 approval recorded — **NOT MET**.
 
 No design, implementation, test, or integration work may begin before every
-condition is met. M12 remains an analytical technical candidate and does not
-authorize backtesting, prediction, traffic lights, or capital action.
+condition is met. M13 does not authorize quality scoring, production traffic
+lights, prediction, dashboard implementation, or capital action.

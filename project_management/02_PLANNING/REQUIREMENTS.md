@@ -16,7 +16,7 @@
 | REQ-012 | Do not expose secrets | Safety rules | Critical | IMPLEMENTED | Environment loading and `.gitignore` | Staged secret scan | PASS / ACCEPTED |
 | REQ-013 | Remain read-only until separately approved | Safety rules | Critical | IMPLEMENTED | Application architecture | Safety scan | PASS / ACCEPTED |
 | REQ-014 | Prohibit autonomous capital movement | Leonardo | Critical | IMPLEMENTED | Governance and absence of execution path | Safety scan | PASS / ACCEPTED |
-| REQ-015 | Aggregate captured fees, scenario-specific cycle cost, and IL loss without double counting | M12 authorization | Critical | IMPLEMENTED | `src/treasure_hunter/net_opportunity.py` | `tests/test_net_opportunity.py`; historical analytical example | M12 COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| REQ-015 | Aggregate captured fees, scenario-specific cycle cost, and IL loss without double counting | M12 authorization | Critical | IMPLEMENTED | `src/treasure_hunter/net_opportunity.py` | `tests/test_net_opportunity.py`; historical analytical example | M12 PASS / ACCEPTED |
+| REQ-016 | Replay the accepted economic stack historically with T0-only parameters, explicit failures, reproducibility, and scenario aggregates | M13 authorization | Critical | IMPLEMENTED | `src/treasure_hunter/historical_backtest.py`; `config/backtest_m13.json` | `tests/test_historical_backtest.py`; 100-ID replay and recovery audit | PASS / ACCEPTED |
 
-Summary: **15 registered; 12 accepted; 2 partial; 1 technically complete with
-PM acceptance not recorded.**
+Summary: **16 registered; 14 accepted; 2 partial.**

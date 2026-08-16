@@ -16,6 +16,7 @@
 | REQ-012 | Environment loading and `.gitignore` | Staged secret review | No credential values found | PASS |
 | REQ-013 | Application and scripts | Read-only code scan | No wallet/signing/submission path | PASS |
 | REQ-014 | Charter, `AGENTS.md`, application | Governance and code scan | Leonardo-only capital authority | PASS |
-| REQ-015 | `src/treasure_hunter/net_opportunity.py` | `tests/test_net_opportunity.py`; compatible M7/M11 report replay | 12 tests; sign protection; two scenarios; strict reconciliation; both observed nets negative | M12 COMPLETE — TECHNICAL PASS; PM NOT RECORDED |
+| REQ-015 | `src/treasure_hunter/net_opportunity.py` | `tests/test_net_opportunity.py`; compatible M7/M11 report replay | 12 tests; sign protection; two scenarios; strict reconciliation; both observed nets negative | PASS / ACCEPTED |
+| REQ-016 | `src/treasure_hunter/historical_backtest.py`; `config/backtest_m13.json` | `tests/test_historical_backtest.py`; exact-block live replay | 100 planned IDs; 95 valid; 5 explicit methodological invalid; audited recovery of 9 original transport failures; 43 tests; configuration, look-ahead, M12, aggregate, and report-integrity PASS | PASS / ACCEPTED |
 
 Detailed current evidence remains in [VALIDATION.md](../../VALIDATION.md).

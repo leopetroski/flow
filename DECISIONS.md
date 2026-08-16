@@ -63,9 +63,9 @@ or be mistaken for stable fixtures.
 ## Milestone changes require approval
 
 **Decision:** M11 Impermanent Loss was formally accepted after technical
-closure. M12 Net Opportunity was then explicitly authorized and is technically
-complete pending PM acceptance. M13 and later milestones remain locked pending
-separate approval.
+closure. M12 Net Opportunity was formally accepted, then M13 Historical
+Backtesting was explicitly authorized. M14 and later milestones remain locked
+pending separate approval.
 
 **Reason:** New financial logic requires a separate scope, review, validation,
 and commit history.
@@ -117,3 +117,24 @@ failed validation or arithmetic reconciliation.
 
 **Reason:** The tolerance handles insignificant floating-point residue. These
 are analytical arithmetic states, not traffic lights or recommendations.
+
+## M13 T0-only range and sampling policy
+
+**Decision:** Pre-register a fixed 2% target range, `$1,000` nominal capital,
+600-block globally non-overlapping windows, and alternating WETH/USDC 0.01% and
+0.05% pools. Snap targets to initialized boundaries using the T0 bitmap only.
+If a selected boundary is unavailable at P1, classify the window invalid.
+
+**Reason:** The existing 2% analytical policy is available before outcomes.
+Locking schedule, pool rotation, capital, and range before replay prevents
+future prices, liquidity, or fees from selecting the tested parameters.
+
+## M13 historical interpretation
+
+**Decision:** Report every attempted window, exclude explicitly invalid rows
+from economic averages, and sum valid results using constant nominal capital
+without compounding. Positive-window share is historical frequency, not a
+future probability.
+
+**Reason:** Reproducible lineage and honest denominators are required before
+historical evidence can inform later quality work.

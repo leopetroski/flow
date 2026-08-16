@@ -1,0 +1,32 @@
+{
+  "config_id": "M13_BASE_WETH_USDC_T0_FIXED_2PCT_20M_NONOVERLAP_V1",
+  "chain_id": 8453,
+  "pair": "WETH/USDC",
+  "capital_usd": 1000.0,
+  "first_start_block": 49938929,
+  "window_block_span": 600,
+  "attempted_windows": 100,
+  "sampling_method": "NON_OVERLAPPING_FIXED_BLOCK_WINDOWS_WITH_PRE_REGISTERED_POOL_ROTATION",
+  "range_policy": {
+    "name": "T0_FIXED_PERCENT_NEAREST_INITIALIZED_TICKS",
+    "target_width_pct": 2.0,
+    "selection_snapshot": "START_BLOCK_ONLY",
+    "end_boundary_failure": "INVALID_DATA",
+    "parameter_scenario": true
+  },
+  "pools": [
+    {
+      "address": "0xb4cb800910b228ed3d0834cf79d697127bbb00e5",
+      "fee_tier": 100
+    },
+    {
+      "address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "fee_tier": 500
+    }
+  ],
+  "max_tick_words": 20,
+  "cost_sample_lookback_blocks": 1800,
+  "cost_sample_max_receipts": 30,
+  "graph_validation_required": true,
+  "percentile_min_sample": 10
+}

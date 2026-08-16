@@ -1,4 +1,4 @@
-# Treasure Hunter V0.7 Baseline and M12 Validation Status
+# Treasure Hunter V0.7 Baseline and M13 Validation Status
 
 ## Acceptance status
 
@@ -21,15 +21,42 @@
 | Live Base ↔ The Graph validation | PASS_WITH_TVL_INDEX_WARNING (technical) |
 | M11 fee-free Impermanent Loss engine | COMPLETE — TECHNICAL RESULT PASS |
 | M11 historical $1,000 example | PASS (analytical only) |
-| M12 Net Opportunity engine | COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
+| M12 Net Opportunity engine | COMPLETE — TECHNICAL RESULT PASS; PM ACCEPTED |
 | M12 component reconciliation and sign protection | PASS |
+| M13 Historical Backtesting | COMPLETE / ACCEPTED |
+| M14 | AWAITING OWNER AUTHORIZATION; IMPLEMENTATION LOCKED |
+| Capital signal | NOT READY FOR CAPITAL ACTION |
+| Current strategy economics | NOT VALIDATED FOR CAPITAL DEPLOYMENT |
 
 ## Latest automated tests
 
-Twenty-nine unit tests passed: all 17 prior tests and 12 M12 tests. The M12
-tests cover zero, fees-only, cost-only, IL-only, IL-sign protection, positive
-and negative results, strict reconciliation, both M7 scenario mappings and
-baselines, the near-zero state tolerance, and the V0.7 economic regression.
+Forty-three unit tests passed: all 29 prior tests and 14 M13 tests. The M13
+tests cover deterministic configuration and scheduling, T0-only range
+selection, explicit invalid observations, fixed-capital non-compounding
+aggregation, scenario separation, M12 regression, and aggregate reconciliation.
+
+## M13 technical validation
+
+**M13 STATUS: COMPLETE / ACCEPTED**
+
+The frozen configuration fingerprint is
+`4360506623ec6c2e36c9a583d0609b3ecd4420a18fa44a09514c5455b9c63678`.
+All 100 pre-registered window IDs were accounted for without substitution.
+The final analytical dataset contains 95 valid observations and 5 explicit
+methodological invalids where a T0-selected tick boundary was uninitialized at
+P1 and was not replaced.
+
+Batch 007 retained nine original transport failures as immutable evidence. A
+separate controlled infrastructure-recovery report replayed those exact plans;
+all nine recovered as valid on the first attempt. Original reports were not
+modified. The final validation report records report hashes, source hierarchy,
+look-ahead controls, limitations, and descriptive results.
+
+Balanced Inventory produced 20 positive and 75 negative valid observations,
+with total net `-$1.549441` and average net `-$0.016310`. USDC Round Trip
+produced 0 positive and 95 negative observations, with total net
+`-$36.771953` and average net `-$0.387073`. These are historical analytical
+results, not probabilities, recommendations, or capital signals.
 
 ## M11 technical validation
 
@@ -55,8 +82,8 @@ not a forecast or capital recommendation.
 
 **M12 STATUS: COMPLETE — TECHNICAL RESULT PASS**
 
-Leonardo PM acceptance is not recorded. Technical completion does not unlock
-M13 or authorize capital action.
+Leonardo PM accepted M12 before authorizing M13. That acceptance does not
+authorize capital action or unlock M14.
 
 M12 preserves `IL USD = LP value - HODL value`, defines
 `IL Loss USD = max(0, -IL USD)`, and calculates:
@@ -131,7 +158,8 @@ Formal validation evidence IDs are maintained in
 Leonardo's M10 closure review accepted this technical result. This milestone
 closure is not overall MVP acceptance, residual-risk acceptance, capital
 readiness, or automatic authorization of later milestones. M11 was subsequently
-authorized and accepted separately. M12 is technically complete; PM acceptance
-is not recorded and M13 remains locked.
+authorized and accepted separately. M12 is complete and PM accepted. M13 has a
+technical PASS and formal owner acceptance; M14 awaits separate authorization
+and remains locked for implementation.
 
 **Current project signal: NOT READY FOR CAPITAL ACTION.**

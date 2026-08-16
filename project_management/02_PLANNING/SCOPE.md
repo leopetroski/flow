@@ -13,13 +13,13 @@
 
 - Maintain the validated V0.7 baseline.
 - Preserve the accepted M11 fee-free Impermanent Loss engine.
-- Preserve the technically completed M12 Net Opportunity aggregation pending
-  PM acceptance.
+- Preserve the accepted M12 Net Opportunity aggregation.
+- Preserve the accepted M13 historical replay evidence and controls.
 - Maintain tests, safety controls, reports, and project records.
 
 ## Locked until milestone approval
 
-- Historical backtesting and all M13–M18 capabilities.
+- Absolute Opportunity Quality and all M14–M18 capabilities until separately authorized.
 - Dashboard, notifications, and Position Guardian.
 
 ## Product exclusions

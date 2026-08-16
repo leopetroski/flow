@@ -12,7 +12,8 @@
 | V0.6 | Exact historical $1,000 fee capture | Validated initialized ticks, `feeGrowthInside`, self-impact |
 | V0.7 | Full-cycle cost and break-even | Validated live; Impermanent Loss excluded |
 | V0.8 / M11 | Fee-free concentrated-liquidity Impermanent Loss | Technical PASS and PM accepted; documented residual risks accepted/monitored |
-| V0.9 / M12 | Analytical Net Opportunity aggregation | COMPLETE — technical PASS; PM acceptance not recorded; no prediction or capital signal |
+| V0.9 / M12 | Analytical Net Opportunity aggregation | Technical PASS and PM accepted; no prediction or capital signal |
+| V0.10 / M13 | T0-locked historical replay | Technical PASS and PM accepted; current strategy not validated for capital deployment |
 | Python baseline | Structured application, tests, reports, Git | Migration accepted in commit `9f91c82` |
 | Governance baseline | Engineering communication and lightweight PM controls | Commits `ead0e45`, `d730d26` |
 

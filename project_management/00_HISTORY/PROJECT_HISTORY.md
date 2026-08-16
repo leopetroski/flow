@@ -22,11 +22,16 @@ because they are validation evidence, not blemishes to erase.
 | Engineering migration | Colab replaced as primary engineering environment | Mechanical extraction initially omitted dataclass decorators, a constant, and a standard-library import | Added import/live checks and regression coverage; Python/Git baseline accepted in `9f91c82` |
 | M10 closure | Local Base ↔ Graph Validation | Exact-block run retained a `3.3437%` indexed TVL difference | `PASS_WITH_TVL_INDEX_WARNING` formally accepted; R-008 accepted and monitored; on-chain balances remain authoritative |
 | M11 closure | Concentrated-liquidity Impermanent Loss | IL had not been isolated from fees and costs | Reused V0.6 liquidity math; added LP-vs-HODL valuation, 9 deterministic tests, and exact-block $1,000 replay; technical result PASS and PM accepted |
-| M12 technical closure | Net Opportunity aggregation | Validated fees, costs, and IL were separate and IL used a negative sign | Added sign-safe aggregation, distinct M7 scenarios, strict reconciliation, 12 tests, and one same-window analytical replay; technical result PASS; PM acceptance not recorded |
+| M12 closure | Net Opportunity aggregation | Validated fees, costs, and IL were separate and IL used a negative sign | Added sign-safe aggregation, distinct M7 scenarios, strict reconciliation, 12 tests, and one same-window analytical replay; technical result PASS and subsequently PM accepted |
+| M13 closure | Reproducible historical replay | A historical range selected from both endpoints would contain look-ahead | Pre-registered fixed schedule/range/capital; 100 IDs accounted; 95 valid; 5 methodological invalid; recovery audited; technical PASS and PM accepted without economic/capital approval |
+| Front-end functional prototype | Next.js dashboard, three interactive islands, mission states, animated ocean and original GLBs | The interaction concept was accepted, but the low-poly design did not reach the requested cinematic realism | Preserved the implementation as a technical baseline and recorded the superseding Caribbean Realism direction |
+| Caribbean Realism initiation | Full reference-image audit, licensed asset research and initial CC0 environment acquisition | Browser realism requires stronger lighting, materials, coastline, vegetation and a credible hero ship | Created a gated front-end PM stream; FE-1 Golden Cove vertical slice became active while financial logic remained unchanged |
+| FE-0 acceptance and ship acquisition | Leonardo approved the front-end governance model and supplied the selected CC BY pirate-ship package | The downloaded archive used a nested source package and high-resolution PBR textures | Preserved the original archives, extracted into a controlled source folder, and began geometry/material audit before web optimization |
+| FE-1 correction review | First combined HDR, procedural islands, sand discs and realistic-ship candidate was reviewed in the live dashboard | The result mixed incompatible fidelity levels; the HDR horizon, circular shore treatment and ship framing produced an artificial composition | Leonardo marked the slice unsatisfactory; status recorded as `CORRECTION REQUIRED` and the visibly broken additions were removed before rebuilding Golden Cove |
 
 ## Current boundary
 
-M12 remains a technically complete analytical candidate outside the accepted V0.7
-baseline. Historical backtesting, duration forecasting, absolute opportunity
-quality, production traffic lights, monitoring, and execution remain locked.
+M12 and M13 are accepted. M14 absolute opportunity quality awaits separate
+owner authorization; production traffic lights, monitoring, and execution
+remain locked. The current strategy is not validated for capital deployment.
 See [MILESTONES.md](../02_PLANNING/MILESTONES.md).

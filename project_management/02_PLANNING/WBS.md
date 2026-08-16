@@ -7,8 +7,9 @@
 | 1.3 | Validation: math tests, The Graph, exact-block comparison, TVL Proof, history | M4–M5 and M10 COMPLETE |
 | 1.4 | Economic Engine: fee capture, active liquidity, range economics, cycle cost, break-even | M6–M7 COMPLETE |
 | 1.4.6 | Impermanent Loss | M11 COMPLETE AND PM ACCEPTED |
-| 1.4.7 | Net Opportunity | M12 COMPLETE — TECHNICAL RESULT PASS; PM acceptance not recorded |
-| 1.5 | Decision Engine: absolute quality, relative rank, thesis, traffic light, explanation | M14–M15 LOCKED |
+| 1.4.7 | Net Opportunity | M12 COMPLETE AND PM ACCEPTED |
+| 1.4.8 | Historical replay | M13 COMPLETE AND PM ACCEPTED |
+| 1.5 | Decision Engine: absolute quality, relative rank, thesis, traffic light, explanation | M14 AWAITING OWNER AUTHORIZATION; M15 LOCKED |
 | 1.6 | Product: reporting, dashboard, notifications, Position Guardian | Reporting baseline complete; M16–M17 LOCKED |
 | 1.7 | MVP Closeout: final validation, acceptance, lessons | M18 LOCKED |
 
